@@ -296,11 +296,16 @@ def final_answer(
 # Schemas and dispatch table
 # ---------------------------------------------------------------------------
 
-_NULL_SPECIALTIES: list[JSONValue] = [*world.SPECIALTIES, None]
-_NULL_STATUSES: list[JSONValue] = [*world.OFFICE_STATUSES, None]
-_NULL_CITIES: list[JSONValue] = [*world.CITIES.keys(), None]
 _ACTIVITY_TYPES: list[JSONValue] = list(world.ACTIVITY_TYPES)
+_CITY_LIST = ", ".join(world.CITIES.keys())
+_SPECIALTY_LIST = ", ".join(world.SPECIALTIES)
+_STATUS_LIST = ", ".join(world.OFFICE_STATUSES)
 
+# Note: the API's strict schema validator rejects an "enum" list combined with
+# a nullable "type": [T, "null"] on the same property (400 invalid_request_error).
+# So nullable fields below list their allowed values in the description instead
+# of in "enum"; only non-nullable, always-required fields (activity_type,
+# status on update_office_status) use "enum" directly.
 SEARCH_OFFICES_SCHEMA: dict[str, JSONValue] = {
     "name": "search_offices",
     "description": (
@@ -317,10 +322,19 @@ SEARCH_OFFICES_SCHEMA: dict[str, JSONValue] = {
                 "type": ["string", "null"],
                 "description": "Case-insensitive substring to match against the office name.",
             },
-            "city": {"type": ["string", "null"], "enum": _NULL_CITIES},
+            "city": {
+                "type": ["string", "null"],
+                "description": f"One of: {_CITY_LIST}.",
+            },
             "zip": {"type": ["string", "null"], "description": "Exact ZIP code."},
-            "specialty": {"type": ["string", "null"], "enum": _NULL_SPECIALTIES},
-            "status": {"type": ["string", "null"], "enum": _NULL_STATUSES},
+            "specialty": {
+                "type": ["string", "null"],
+                "description": f"One of: {_SPECIALTY_LIST}.",
+            },
+            "status": {
+                "type": ["string", "null"],
+                "description": f"One of: {_STATUS_LIST}.",
+            },
             "no_visit_in_days": {
                 "type": ["integer", "null"],
                 "description": (

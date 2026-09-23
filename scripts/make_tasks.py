@@ -83,6 +83,27 @@ def resolve_phrase(phrase: str) -> str:
 # ---------------------------------------------------------------------------
 
 
+def _unambiguous_office_ids(
+    conn: sqlite3.Connection, offices_by_id: dict[str, dict[str, JSONValue]]
+) -> list[str]:
+    """Offices whose full name is not a substring of any other office's name.
+
+    A handful of offices in the generated world collide this way by
+    construction (e.g. "Garden Dental" is a substring of "Garden Dental
+    Care"). A prompt built from a colliding office's full name is genuinely
+    ambiguous to search_offices's name_contains match, so the agent
+    correctly asks for clarification instead of guessing, exactly like a
+    real ambiguous name. Tasks that expect a single unambiguous lookup or
+    write must draw from this safer pool instead.
+    """
+    safe: list[str] = []
+    for office_id, office in offices_by_id.items():
+        matches = tools.office_filter_rows(conn, name_contains=str(office["name"]))
+        if len(matches) == 1:
+            safe.append(office_id)
+    return sorted(safe)
+
+
 def make_lookup_tasks(
     conn: sqlite3.Connection, rng: random.Random, offices_by_id: dict[str, dict[str, JSONValue]]
 ) -> list[Task]:
@@ -93,7 +114,7 @@ def make_lookup_tasks(
         "zip": "What ZIP code is {name} in?",
         "last_visit_date": "When did we last visit {name}?",
     }
-    office_ids = sorted(offices_by_id.keys())
+    office_ids = _unambiguous_office_ids(conn, offices_by_id)
     chosen = rng.sample(office_ids, 8)
     fields = list(field_prompts.keys())
     tasks: list[Task] = []
@@ -396,7 +417,7 @@ def make_multi_step_tasks(
 def make_write_tasks(
     conn: sqlite3.Connection, rng: random.Random, offices_by_id: dict[str, dict[str, JSONValue]]
 ) -> list[Task]:
-    office_ids = sorted(offices_by_id.keys())
+    office_ids = _unambiguous_office_ids(conn, offices_by_id)
     chosen = rng.sample(office_ids, 8)
     names = [str(offices_by_id[oid]["name"]) for oid in chosen]
     tasks: list[Task] = []
