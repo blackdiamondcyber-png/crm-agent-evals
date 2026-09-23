@@ -1,5 +1,7 @@
 # crm-agent-evals
 
+[![CI](https://github.com/blackdiamondcyber-png/crm-agent-evals/actions/workflows/ci.yml/badge.svg)](https://github.com/blackdiamondcyber-png/crm-agent-evals/actions/workflows/ci.yml)
+
 I write eval harnesses for the applied-AI work I ship, and every one I had published before this was single-turn extraction: one note in, one structured row out. Most of the forward-deployed-engineer roles I am looking at are not that. They are an agent that sits in front of a CRM and calls tools on a rep's behalf: look this office up, log that call, mark this account lost. The dangerous part of that job is not the prose the agent writes back to the rep, it is what it does to the data while it is answering. This repo is an eval harness for exactly that agent: a fictional dental equipment sales territory, seven tools over it, fifty-six tasks a rep might actually type between stops, and a grader that never reads the agent's prose, only its structured final answer, the trace of what it called, and what changed in the database as a result.
 
 ## Results

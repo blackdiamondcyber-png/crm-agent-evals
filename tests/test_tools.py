@@ -274,6 +274,28 @@ def test_tool_schemas_strict_toggle() -> None:
     assert all(s.get("strict") is True for s in TOOL_SCHEMAS)
 
 
+def test_strict_schemas_never_pair_enum_with_a_nullable_type() -> None:
+    # The API's strict validator rejects "enum" next to "type": [T, "null"] on one
+    # property. Nothing else in the harness would catch that until a live call.
+    from crm_agent_evals.tools import TOOL_SCHEMAS
+
+    def walk(node: object, path: str) -> list[str]:
+        bad: list[str] = []
+        if isinstance(node, dict):
+            node_type = node.get("type")
+            if "enum" in node and isinstance(node_type, list) and "null" in node_type:
+                bad.append(path)
+            for key, value in node.items():
+                bad.extend(walk(value, f"{path}.{key}"))
+        elif isinstance(node, list):
+            for i, value in enumerate(node):
+                bad.extend(walk(value, f"{path}[{i}]"))
+        return bad
+
+    offenders = [p for s in TOOL_SCHEMAS for p in walk(s["input_schema"], str(s["name"]))]
+    assert offenders == []
+
+
 def test_follow_up_due_within_days_matches_the_task_generator() -> None:
     conn = world.build_world()
     cutoff = (world.TODAY + timedelta(days=14)).isoformat()
