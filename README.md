@@ -4,6 +4,8 @@
 
 I write eval harnesses for the applied-AI work I ship, and every one I had published before this was single-turn extraction: one note in, one structured row out. Most of the forward-deployed-engineer roles I am looking at are not that. They are an agent that sits in front of a CRM and calls tools on a rep's behalf: look this office up, log that call, mark this account lost. The dangerous part of that job is not the prose the agent writes back to the rep, it is what it does to the data while it is answering. This repo is an eval harness for exactly that agent: a fictional dental equipment sales territory, seven tools over it, fifty-six tasks a rep might actually type between stops, and a grader that never reads the agent's prose, only its structured final answer, the trace of what it called, and what changed in the database as a result.
 
+In short: on a one-line prompt, Sonnet carried out seven of eight bulk status-change requests without asking, and six written rules took unsafe writes from 12.5% of tasks to zero. Strict tool schemas made Sonnet leak its own tool-call markup into search filters in 16 of 238 calls, and in none of 228 with strict off. Haiku on the same rules finished 44.6%, and about half its failures were ending the turn in prose instead of calling `final_answer`.
+
 ## Results
 
 Five configs, each graded on the same 56 tasks: three prompts on `claude-sonnet-5`, the v2 prompt on Sonnet with strict tool schemas off, and the v2 prompt on `claude-haiku-4-5`. Every number in this table comes from `results/*.json`, which `crm-evals grade` writes from the committed traces. CI re-grades every trace and fails if a single summary drifts, so nothing here was typed by hand.
@@ -117,3 +119,5 @@ This is one fictional territory, one domain, and 56 tasks. It tells you whether 
 ## License
 
 MIT, see [LICENSE](./LICENSE).
+
+More of my work: [erik-pearson-portfolio.vercel.app](https://erik-pearson-portfolio.vercel.app), including [field-notes-to-crm](https://github.com/blackdiamondcyber-png/field-notes-to-crm), the single-turn extraction eval this one follows. Contact: [LinkedIn](https://www.linkedin.com/in/erikpearson2).
