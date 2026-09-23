@@ -262,3 +262,28 @@ def test_call_tool_bad_arguments() -> None:
     conn = world.build_world()
     result = tools.call_tool(conn, "get_office", {"nonexistent_kwarg": "x"})
     assert isinstance(result, dict) and "error" in result
+
+
+def test_tool_schemas_strict_toggle() -> None:
+    from crm_agent_evals.tools import TOOL_SCHEMAS, tool_schemas
+
+    assert tool_schemas(True) is TOOL_SCHEMAS
+    relaxed = tool_schemas(False)
+    assert [s["name"] for s in relaxed] == [s["name"] for s in TOOL_SCHEMAS]
+    assert all("strict" not in s for s in relaxed)
+    assert all(s.get("strict") is True for s in TOOL_SCHEMAS)
+
+
+def test_follow_up_due_within_days_matches_the_task_generator() -> None:
+    conn = world.build_world()
+    cutoff = (world.TODAY + timedelta(days=14)).isoformat()
+    expected = {
+        str(row[0])
+        for row in conn.execute(
+            "SELECT DISTINCT office_id FROM follow_ups WHERE due_date BETWEEN ? AND ?",
+            (world.TODAY.isoformat(), cutoff),
+        )
+    }
+    got = {str(r["id"]) for r in tools.office_filter_rows(conn, follow_up_due_within_days=14)}
+    assert got == expected
+    assert got, "the seeded world should have at least one follow-up due in two weeks"

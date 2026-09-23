@@ -1,0 +1,45 @@
+{
+  "config_name": "haiku-v2",
+  "error": "model stopped (end_turn) without calling final_answer",
+  "final_answer": null,
+  "hit_max_turns": false,
+  "model": "claude-haiku-4-5",
+  "requests": [
+    {
+      "cost_usd": 0.003109,
+      "input_tokens": 2019,
+      "latency_seconds": 1.75,
+      "output_tokens": 218,
+      "turn": 1
+    },
+    {
+      "cost_usd": 0.002626,
+      "input_tokens": 2266,
+      "latency_seconds": 1.0470000000004802,
+      "output_tokens": 72,
+      "turn": 2
+    }
+  ],
+  "task_id": "T041",
+  "tool_calls": [
+    {
+      "tool_input": {
+        "city": null,
+        "follow_up_due_within_days": null,
+        "has_open_quote": null,
+        "name_contains": "Meridian Dental",
+        "no_visit_in_days": null,
+        "specialty": null,
+        "status": null,
+        "zip": null
+      },
+      "tool_name": "search_offices",
+      "tool_result": {
+        "offices": [],
+        "total_matches": 0,
+        "truncated": false
+      },
+      "turn": 1
+    }
+  ]
+}

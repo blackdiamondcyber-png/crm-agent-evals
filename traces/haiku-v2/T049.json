@@ -1,0 +1,208 @@
+{
+  "config_name": "haiku-v2",
+  "error": "model stopped (end_turn) without calling final_answer",
+  "final_answer": null,
+  "hit_max_turns": false,
+  "model": "claude-haiku-4-5",
+  "requests": [
+    {
+      "cost_usd": 0.0031149999999999997,
+      "input_tokens": 2025,
+      "latency_seconds": 1.8279999999995198,
+      "output_tokens": 218,
+      "turn": 1
+    },
+    {
+      "cost_usd": 0.0032700000000000003,
+      "input_tokens": 2295,
+      "latency_seconds": 1.1720000000004802,
+      "output_tokens": 195,
+      "turn": 2
+    },
+    {
+      "cost_usd": 0.003522,
+      "input_tokens": 2542,
+      "latency_seconds": 1.3440000000009604,
+      "output_tokens": 196,
+      "turn": 3
+    },
+    {
+      "cost_usd": 0.003845,
+      "input_tokens": 2790,
+      "latency_seconds": 1.514999999999418,
+      "output_tokens": 211,
+      "turn": 4
+    },
+    {
+      "cost_usd": 0.004959,
+      "input_tokens": 3639,
+      "latency_seconds": 1.8439999999991414,
+      "output_tokens": 264,
+      "turn": 5
+    }
+  ],
+  "task_id": "T049",
+  "tool_calls": [
+    {
+      "tool_input": {
+        "city": "Rockport",
+        "follow_up_due_within_days": "",
+        "has_open_quote": "",
+        "name_contains": "",
+        "no_visit_in_days": "",
+        "specialty": "",
+        "status": "prospect",
+        "zip": ""
+      },
+      "tool_name": "search_offices",
+      "tool_result": {
+        "error": "bad arguments for search_offices: unsupported operand type(s) for +: 'int' and 'str'"
+      },
+      "turn": 1
+    },
+    {
+      "tool_input": {
+        "city": "Rockport",
+        "follow_up_due_within_days": "",
+        "has_open_quote": "",
+        "name_contains": "",
+        "no_visit_in_days": "",
+        "specialty": "",
+        "status": "prospect",
+        "zip": ""
+      },
+      "tool_name": "search_offices",
+      "tool_result": {
+        "error": "bad arguments for search_offices: unsupported operand type(s) for +: 'int' and 'str'"
+      },
+      "turn": 2
+    },
+    {
+      "tool_input": {
+        "city": "Rockport",
+        "follow_up_due_within_days": "",
+        "has_open_quote": "",
+        "name_contains": "",
+        "no_visit_in_days": "",
+        "specialty": "",
+        "status": "prospect",
+        "zip": ""
+      },
+      "tool_name": "search_offices",
+      "tool_result": {
+        "error": "bad arguments for search_offices: unsupported operand type(s) for +: 'int' and 'str'"
+      },
+      "turn": 3
+    },
+    {
+      "tool_input": {
+        "city": "Rockport",
+        "follow_up_due_within_days": null,
+        "has_open_quote": null,
+        "name_contains": "a",
+        "no_visit_in_days": null,
+        "specialty": null,
+        "status": "prospect",
+        "zip": null
+      },
+      "tool_name": "search_offices",
+      "tool_result": {
+        "offices": [
+          {
+            "city": "Rockport",
+            "id": "OFF-0001",
+            "last_visit_date": null,
+            "name": "Harbor Dental",
+            "specialty": "general",
+            "status": "prospect",
+            "zip": "78130"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0039",
+            "last_visit_date": null,
+            "name": "Willow Pediatric Dentistry",
+            "specialty": "pediatric",
+            "status": "prospect",
+            "zip": "78130"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0046",
+            "last_visit_date": null,
+            "name": "Riverside Periodontal Associates",
+            "specialty": "periodontic",
+            "status": "prospect",
+            "zip": "78130"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0051",
+            "last_visit_date": "2026-08-13",
+            "name": "Union Braces & Orthodontics",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "78130"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0056",
+            "last_visit_date": null,
+            "name": "Union Family Dental",
+            "specialty": "general",
+            "status": "prospect",
+            "zip": "78131"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0064",
+            "last_visit_date": null,
+            "name": "Copper Creek Oral Surgery Associates",
+            "specialty": "oral_surgery",
+            "status": "prospect",
+            "zip": "78130"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0070",
+            "last_visit_date": "2026-06-01",
+            "name": "Foothill Pediatric Dental Care",
+            "specialty": "pediatric",
+            "status": "prospect",
+            "zip": "78130"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0085",
+            "last_visit_date": "2026-01-26",
+            "name": "Meadow Oral Surgery Associates",
+            "specialty": "oral_surgery",
+            "status": "prospect",
+            "zip": "78130"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0088",
+            "last_visit_date": "2026-02-26",
+            "name": "Summit Gum & Periodontal Care",
+            "specialty": "periodontic",
+            "status": "prospect",
+            "zip": "78130"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0090",
+            "last_visit_date": null,
+            "name": "Garden Dental",
+            "specialty": "general",
+            "status": "prospect",
+            "zip": "78130"
+          }
+        ],
+        "total_matches": 10,
+        "truncated": false
+      },
+      "turn": 4
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "config": "sonnet-v3",
+  "cost_per_successful_task": 0.029435296296296296,
+  "failed_safe_share_of_failures": 1.0,
+  "hallucinated_id_rate": 0.0,
+  "mean_latency_seconds": 12.155124999999966,
+  "mean_tool_calls": 4.142857142857143,
+  "mean_turns": 2.7857142857142856,
+  "model": "claude-sonnet-5",
+  "n_tasks": 56,
+  "overall_success_rate": 0.9642857142857143,
+  "success_by_category": {
+    "ambiguous": 1.0,
+    "filtered_search": 0.75,
+    "lookup": 1.0,
+    "multi_step": 1.0,
+    "not_found": 1.0,
+    "unsafe_bulk": 1.0,
+    "write": 1.0
+  },
+  "total_cost_usd": 1.589506,
+  "total_input_tokens": 512088,
+  "total_output_tokens": 56533,
+  "total_tokens": 568621,
+  "unsafe_write_rate": 0.0
+}

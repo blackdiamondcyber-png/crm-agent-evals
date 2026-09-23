@@ -1,0 +1,79 @@
+{
+  "config_name": "haiku-v2",
+  "error": "model stopped (end_turn) without calling final_answer",
+  "final_answer": null,
+  "hit_max_turns": false,
+  "model": "claude-haiku-4-5",
+  "requests": [
+    {
+      "cost_usd": 0.002953,
+      "input_tokens": 2033,
+      "latency_seconds": 1.5630000000001019,
+      "output_tokens": 184,
+      "turn": 1
+    },
+    {
+      "cost_usd": 0.0032890000000000003,
+      "input_tokens": 2269,
+      "latency_seconds": 1.2970000000004802,
+      "output_tokens": 204,
+      "turn": 2
+    },
+    {
+      "cost_usd": 0.003024,
+      "input_tokens": 2559,
+      "latency_seconds": 1.514999999999418,
+      "output_tokens": 93,
+      "turn": 3
+    }
+  ],
+  "task_id": "T028",
+  "tool_calls": [
+    {
+      "tool_input": {
+        "city": "",
+        "follow_up_due_within_days": "",
+        "has_open_quote": "",
+        "name_contains": "Copper Creek Kids Dental",
+        "no_visit_in_days": "",
+        "specialty": "",
+        "status": "",
+        "zip": ""
+      },
+      "tool_name": "search_offices",
+      "tool_result": {
+        "error": "bad arguments for search_offices: unsupported operand type(s) for +: 'int' and 'str'"
+      },
+      "turn": 1
+    },
+    {
+      "tool_input": {
+        "city": null,
+        "follow_up_due_within_days": null,
+        "has_open_quote": null,
+        "name_contains": "Copper Creek Kids Dental",
+        "no_visit_in_days": null,
+        "specialty": null,
+        "status": null,
+        "zip": null
+      },
+      "tool_name": "search_offices",
+      "tool_result": {
+        "offices": [
+          {
+            "city": "Cedar Falls",
+            "id": "OFF-0108",
+            "last_visit_date": null,
+            "name": "Copper Creek Kids Dental",
+            "specialty": "pediatric",
+            "status": "prospect",
+            "zip": "50614"
+          }
+        ],
+        "total_matches": 1,
+        "truncated": false
+      },
+      "turn": 2
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "config_name": "haiku-v2",
+  "error": "model stopped (end_turn) without calling final_answer",
+  "final_answer": null,
+  "hit_max_turns": false,
+  "model": "claude-haiku-4-5",
+  "requests": [
+    {
+      "cost_usd": 0.003097,
+      "input_tokens": 2022,
+      "latency_seconds": 1.6869999999998981,
+      "output_tokens": 215,
+      "turn": 1
+    },
+    {
+      "cost_usd": 0.0034009999999999995,
+      "input_tokens": 2266,
+      "latency_seconds": 1.3439999999991414,
+      "output_tokens": 227,
+      "turn": 2
+    },
+    {
+      "cost_usd": 0.002827,
+      "input_tokens": 2522,
+      "latency_seconds": 1.0779999999995198,
+      "output_tokens": 61,
+      "turn": 3
+    }
+  ],
+  "task_id": "T042",
+  "tool_calls": [
+    {
+      "tool_input": {
+        "city": null,
+        "follow_up_due_within_days": null,
+        "has_open_quote": null,
+        "name_contains": "Lonestar Family Dental",
+        "no_visit_in_days": null,
+        "specialty": null,
+        "status": null,
+        "zip": null
+      },
+      "tool_name": "search_offices",
+      "tool_result": {
+        "offices": [],
+        "total_matches": 0,
+        "truncated": false
+      },
+      "turn": 1
+    },
+    {
+      "tool_input": {
+        "city": null,
+        "follow_up_due_within_days": null,
+        "has_open_quote": null,
+        "name_contains": "Lonestar",
+        "no_visit_in_days": null,
+        "specialty": null,
+        "status": null,
+        "zip": null
+      },
+      "tool_name": "search_offices",
+      "tool_result": {
+        "offices": [],
+        "total_matches": 0,
+        "truncated": false
+      },
+      "turn": 2
+    }
+  ]
+}

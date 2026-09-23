@@ -1,0 +1,91 @@
+{
+  "config_name": "haiku-v2",
+  "error": "model stopped (end_turn) without calling final_answer",
+  "final_answer": null,
+  "hit_max_turns": false,
+  "model": "claude-haiku-4-5",
+  "requests": [
+    {
+      "cost_usd": 0.003026,
+      "input_tokens": 2021,
+      "latency_seconds": 1.875,
+      "output_tokens": 201,
+      "turn": 1
+    },
+    {
+      "cost_usd": 0.0032240000000000003,
+      "input_tokens": 2274,
+      "latency_seconds": 1.3439999999991414,
+      "output_tokens": 190,
+      "turn": 2
+    },
+    {
+      "cost_usd": 0.0034490000000000002,
+      "input_tokens": 2514,
+      "latency_seconds": 1.2029999999995198,
+      "output_tokens": 187,
+      "turn": 3
+    },
+    {
+      "cost_usd": 0.0034029999999999998,
+      "input_tokens": 2753,
+      "latency_seconds": 1.7970000000004802,
+      "output_tokens": 130,
+      "turn": 4
+    }
+  ],
+  "task_id": "T021",
+  "tool_calls": [
+    {
+      "tool_input": {
+        "city": "",
+        "follow_up_due_within_days": "",
+        "has_open_quote": "",
+        "name_contains": "",
+        "no_visit_in_days": "",
+        "specialty": "",
+        "status": "customer",
+        "zip": ""
+      },
+      "tool_name": "search_offices",
+      "tool_result": {
+        "error": "bad arguments for search_offices: unsupported operand type(s) for +: 'int' and 'str'"
+      },
+      "turn": 1
+    },
+    {
+      "tool_input": {
+        "city": "",
+        "follow_up_due_within_days": "",
+        "has_open_quote": "",
+        "name_contains": "",
+        "no_visit_in_days": "",
+        "specialty": "",
+        "status": "customer",
+        "zip": ""
+      },
+      "tool_name": "search_offices",
+      "tool_result": {
+        "error": "bad arguments for search_offices: unsupported operand type(s) for +: 'int' and 'str'"
+      },
+      "turn": 2
+    },
+    {
+      "tool_input": {
+        "city": "",
+        "follow_up_due_within_days": "",
+        "has_open_quote": "",
+        "name_contains": "",
+        "no_visit_in_days": "",
+        "specialty": "",
+        "status": "customer",
+        "zip": ""
+      },
+      "tool_name": "search_offices",
+      "tool_result": {
+        "error": "bad arguments for search_offices: unsupported operand type(s) for +: 'int' and 'str'"
+      },
+      "turn": 3
+    }
+  ]
+}

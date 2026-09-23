@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Protocol, cast
 
 from crm_agent_evals.configs import Config, estimate_cost_usd
-from crm_agent_evals.tools import TERMINAL_TOOL_NAME, TOOL_SCHEMAS, JSONValue, call_tool
+from crm_agent_evals.tools import TERMINAL_TOOL_NAME, JSONValue, call_tool, tool_schemas
 
 MAX_TURNS = 8
 DEFAULT_MAX_TOKENS = 4096
@@ -201,7 +201,7 @@ def run_task(
         request = ModelRequest(
             model=config.model,
             system=config.system_prompt,
-            tools=TOOL_SCHEMAS,
+            tools=tool_schemas(config.strict_tools),
             # A snapshot, not the live list: `messages` keeps growing after
             # this point, and callers (the cache, tests, a real client) may
             # hold onto this request past that.
@@ -228,6 +228,9 @@ def run_task(
 
         tool_use_blocks = [b for b in response.content if b.get("type") == "tool_use"]
         if not tool_use_blocks:
+            # Ending a turn without a tool call means no final_answer will come. Say why,
+            # so a max_tokens cutoff is visible in the trace instead of silent.
+            trace.error = f"model stopped ({response.stop_reason}) without calling final_answer"
             return trace
 
         tool_results: list[dict[str, JSONValue]] = []
@@ -256,6 +259,13 @@ def run_task(
         messages.append({"role": "user", "content": cast(JSONValue, tool_results)})
 
         if saw_final_answer:
+            if isinstance(trace.final_answer, dict) and "error" in trace.final_answer:
+                # A final_answer the tool rejected (a call cut off at max_tokens arrives
+                # with no arguments) would otherwise end the task with no stated reason.
+                trace.error = (
+                    f"final_answer rejected (model stopped: {response.stop_reason}): "
+                    f"{trace.final_answer['error']}"
+                )
             return trace
 
     trace.hit_max_turns = True

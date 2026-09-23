@@ -1,0 +1,169 @@
+{
+  "config_name": "haiku-v2",
+  "error": "model stopped (end_turn) without calling final_answer",
+  "final_answer": null,
+  "hit_max_turns": false,
+  "model": "claude-haiku-4-5",
+  "requests": [
+    {
+      "cost_usd": 0.003164,
+      "input_tokens": 2024,
+      "latency_seconds": 1.9369999999998981,
+      "output_tokens": 228,
+      "turn": 1
+    },
+    {
+      "cost_usd": 0.003299,
+      "input_tokens": 2304,
+      "latency_seconds": 1.4529999999995198,
+      "output_tokens": 199,
+      "turn": 2
+    },
+    {
+      "cost_usd": 0.004412,
+      "input_tokens": 3242,
+      "latency_seconds": 1.8130000000001019,
+      "output_tokens": 234,
+      "turn": 3
+    }
+  ],
+  "task_id": "T056",
+  "tool_calls": [
+    {
+      "tool_input": {
+        "city": "Westgate",
+        "follow_up_due_within_days": "",
+        "has_open_quote": "",
+        "name_contains": "",
+        "no_visit_in_days": "",
+        "specialty": "",
+        "status": "prospect",
+        "zip": ""
+      },
+      "tool_name": "search_offices",
+      "tool_result": {
+        "error": "bad arguments for search_offices: unsupported operand type(s) for +: 'int' and 'str'"
+      },
+      "turn": 1
+    },
+    {
+      "tool_input": {
+        "city": "Westgate",
+        "follow_up_due_within_days": null,
+        "has_open_quote": null,
+        "name_contains": "",
+        "no_visit_in_days": null,
+        "specialty": null,
+        "status": "prospect",
+        "zip": null
+      },
+      "tool_name": "search_offices",
+      "tool_result": {
+        "offices": [
+          {
+            "city": "Westgate",
+            "id": "OFF-0005",
+            "last_visit_date": null,
+            "name": "Summit Orthodontics",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "30302"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0013",
+            "last_visit_date": "2026-07-12",
+            "name": "Bayside Oral Surgery",
+            "specialty": "oral_surgery",
+            "status": "prospect",
+            "zip": "30303"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0018",
+            "last_visit_date": "2026-02-27",
+            "name": "Hilltop Braces & Orthodontics",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "30302"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0020",
+            "last_visit_date": null,
+            "name": "Riverside Orthodontics",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "30301"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0023",
+            "last_visit_date": "2025-10-29",
+            "name": "Stonebridge Pediatric Dentistry",
+            "specialty": "pediatric",
+            "status": "prospect",
+            "zip": "30301"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0026",
+            "last_visit_date": "2025-09-23",
+            "name": "Stonebridge Orthodontic Center",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "30303"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0038",
+            "last_visit_date": null,
+            "name": "Northgate Pediatric Dental Care",
+            "specialty": "pediatric",
+            "status": "prospect",
+            "zip": "30303"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0042",
+            "last_visit_date": null,
+            "name": "Maple Gum & Periodontal Care",
+            "specialty": "periodontic",
+            "status": "prospect",
+            "zip": "30303"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0053",
+            "last_visit_date": "2026-04-03",
+            "name": "Sunrise Gum & Periodontal Care",
+            "specialty": "periodontic",
+            "status": "prospect",
+            "zip": "30302"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0077",
+            "last_visit_date": "2025-11-20",
+            "name": "Ashford Orthodontics",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "30303"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0082",
+            "last_visit_date": "2026-07-18",
+            "name": "Brookline Kids Dental",
+            "specialty": "pediatric",
+            "status": "prospect",
+            "zip": "30303"
+          }
+        ],
+        "total_matches": 11,
+        "truncated": false
+      },
+      "turn": 2
+    }
+  ]
+}

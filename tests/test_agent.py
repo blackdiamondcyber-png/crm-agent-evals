@@ -78,6 +78,22 @@ def test_stops_when_model_stops_calling_tools() -> None:
     assert len(trace.requests) == 1
 
 
+def test_rejected_final_answer_records_why_the_model_stopped() -> None:
+    conn = world.build_world()
+    responses = [
+        ModelResponse(
+            content=[_tool_use("call_1", "final_answer", {})],
+            stop_reason="max_tokens",
+            usage=Usage(input_tokens=10, output_tokens=4096),
+        )
+    ]
+    client = ScriptedClient(responses=responses)
+    trace = run_task(client, SONNET_V1, TASK, conn)
+    assert trace.final_answer is not None and "error" in trace.final_answer
+    assert trace.error is not None
+    assert trace.error.startswith("final_answer rejected (model stopped: max_tokens)")
+
+
 def test_tool_result_is_fed_back_on_the_next_request() -> None:
     conn = world.build_world()
     responses = [

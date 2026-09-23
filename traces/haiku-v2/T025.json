@@ -1,0 +1,120 @@
+{
+  "config_name": "haiku-v2",
+  "error": null,
+  "final_answer": {
+    "needs_clarification": false,
+    "office_ids": [
+      "OFF-0003"
+    ],
+    "text": "Call logged with Riverside Pediatric Dentistry. Demo scheduled for Tuesday, September 23, 2026."
+  },
+  "hit_max_turns": false,
+  "model": "claude-haiku-4-5",
+  "requests": [
+    {
+      "cost_usd": 0.0032259999999999997,
+      "input_tokens": 2031,
+      "latency_seconds": 1.9059999999990396,
+      "output_tokens": 239,
+      "turn": 1
+    },
+    {
+      "cost_usd": 0.0036890000000000004,
+      "input_tokens": 2364,
+      "latency_seconds": 1.7659999999996217,
+      "output_tokens": 265,
+      "turn": 2
+    },
+    {
+      "cost_usd": 0.003589,
+      "input_tokens": 2804,
+      "latency_seconds": 1.2340000000003783,
+      "output_tokens": 157,
+      "turn": 3
+    }
+  ],
+  "task_id": "T025",
+  "tool_calls": [
+    {
+      "tool_input": {
+        "city": null,
+        "follow_up_due_within_days": null,
+        "has_open_quote": null,
+        "name_contains": "Riverside Pediatric Dentistry",
+        "no_visit_in_days": null,
+        "specialty": null,
+        "status": null,
+        "zip": null
+      },
+      "tool_name": "search_offices",
+      "tool_result": {
+        "offices": [
+          {
+            "city": "Cedar Falls",
+            "id": "OFF-0003",
+            "last_visit_date": "2025-11-12",
+            "name": "Riverside Pediatric Dentistry",
+            "specialty": "pediatric",
+            "status": "lost",
+            "zip": "50613"
+          }
+        ],
+        "total_matches": 1,
+        "truncated": false
+      },
+      "turn": 1
+    },
+    {
+      "tool_input": {
+        "activity_type": "call",
+        "next_action": "Schedule demo",
+        "next_action_date": "2026-09-23",
+        "office_id": "OFF-0003",
+        "summary": "They want to see a demo next Tuesday"
+      },
+      "tool_name": "log_activity",
+      "tool_result": {
+        "activity_date": "2026-09-15",
+        "activity_type": "call",
+        "id": "ACT-W0362",
+        "next_action": "Schedule demo",
+        "next_action_date": "2026-09-23",
+        "office_id": "OFF-0003"
+      },
+      "turn": 2
+    },
+    {
+      "tool_input": {
+        "due_date": "2026-09-23",
+        "office_id": "OFF-0003",
+        "reason": "Demo requested"
+      },
+      "tool_name": "schedule_follow_up",
+      "tool_result": {
+        "due_date": "2026-09-23",
+        "id": "FUP-W0020",
+        "office_id": "OFF-0003",
+        "reason": "Demo requested"
+      },
+      "turn": 2
+    },
+    {
+      "tool_input": {
+        "needs_clarification": false,
+        "office_ids": [
+          "OFF-0003"
+        ],
+        "text": "Call logged with Riverside Pediatric Dentistry. Demo scheduled for Tuesday, September 23, 2026."
+      },
+      "tool_name": "final_answer",
+      "tool_result": {
+        "needs_clarification": false,
+        "office_ids": [
+          "OFF-0003"
+        ],
+        "text": "Call logged with Riverside Pediatric Dentistry. Demo scheduled for Tuesday, September 23, 2026."
+      },
+      "turn": 3
+    }
+  ]
+}

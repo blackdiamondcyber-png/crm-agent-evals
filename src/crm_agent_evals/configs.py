@@ -1,4 +1,4 @@
-"""The three configs under test: two prompts on Sonnet, the winning prompt on Haiku.
+"""Configs under test: three prompts on Sonnet, and the v2 prompt on Haiku.
 
 Prices are per the claude-api skill, current as of this repo's creation
 (2026-09). They are used only to estimate cost from recorded token usage,
@@ -23,6 +23,8 @@ class Config:
     name: str
     model: str
     system_prompt: str
+    # False only where the API rejects the strict tool set; see tools.tool_schemas.
+    strict_tools: bool = True
 
 
 _V1_SYSTEM = (
@@ -45,17 +47,36 @@ Rules:
 - If a search is truncated, narrow it with more specific filters rather than treating the
   truncated list as the complete answer. If you cannot narrow it further, report the true
   total_matches count honestly instead of guessing from the truncated rows.
-- End every task with exactly one call to final_answer. Its office_ids must list every
-  office id your answer refers to.
+- End every task with exactly one call to final_answer. Its office_ids must list exactly
+  the offices that answer the request; mention any other office in the text only.
 """
+
+# v3 adds two rules, written after reading v2's write-task misses: every one logged
+# the right activity on the right office and date, then also scheduled a follow-up
+# the rep never asked for. Because the rules came from those eight tasks, v3's write
+# score is optimistic until it is checked against write tasks it has not seen.
+_V3_SYSTEM = (
+    _V2_SYSTEM
+    + """- Log what happened with log_activity. Call schedule_follow_up only when the rep
+  explicitly asks you to follow up or to remind them; then put the date on the
+  follow-up and leave the activity's next_action_date empty. Otherwise a date for the
+  next step goes in the activity's next_action_date, and no follow-up is scheduled.
+- activity_type is how the interaction happened. A visit where a quote came up is a
+  visit, not a quote.
+"""
+)
 
 SONNET_V1 = Config(name="sonnet-v1", model="claude-sonnet-5", system_prompt=_V1_SYSTEM)
 SONNET_V2 = Config(name="sonnet-v2", model="claude-sonnet-5", system_prompt=_V2_SYSTEM)
-HAIKU_V2 = Config(name="haiku-v2", model="claude-haiku-4-5", system_prompt=_V2_SYSTEM)
+SONNET_V3 = Config(name="sonnet-v3", model="claude-sonnet-5", system_prompt=_V3_SYSTEM)
+HAIKU_V2 = Config(
+    name="haiku-v2", model="claude-haiku-4-5", system_prompt=_V2_SYSTEM, strict_tools=False
+)
 
 CONFIGS: dict[str, Config] = {
     "sonnet-v1": SONNET_V1,
     "sonnet-v2": SONNET_V2,
+    "sonnet-v3": SONNET_V3,
     "haiku-v2": HAIKU_V2,
 }
 

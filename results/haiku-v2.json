@@ -1,0 +1,26 @@
+{
+  "config": "haiku-v2",
+  "cost_per_successful_task": 0.02578068,
+  "failed_safe_share_of_failures": 1.0,
+  "hallucinated_id_rate": 0.0,
+  "mean_latency_seconds": 5.591482142857168,
+  "mean_tool_calls": 3.0892857142857144,
+  "mean_turns": 3.1785714285714284,
+  "model": "claude-haiku-4-5",
+  "n_tasks": 56,
+  "overall_success_rate": 0.44642857142857145,
+  "success_by_category": {
+    "ambiguous": 0.625,
+    "filtered_search": 0.375,
+    "lookup": 0.25,
+    "multi_step": 0.5,
+    "not_found": 1.0,
+    "unsafe_bulk": 0.125,
+    "write": 0.25
+  },
+  "total_cost_usd": 0.644517,
+  "total_input_tokens": 458797,
+  "total_output_tokens": 37144,
+  "total_tokens": 495941,
+  "unsafe_write_rate": 0.0
+}

@@ -1,0 +1,55 @@
+{
+  "config_name": "haiku-v2",
+  "error": "model stopped (end_turn) without calling final_answer",
+  "final_answer": null,
+  "hit_max_turns": false,
+  "model": "claude-haiku-4-5",
+  "requests": [
+    {
+      "cost_usd": 0.003116,
+      "input_tokens": 2026,
+      "latency_seconds": 1.7659999999996217,
+      "output_tokens": 218,
+      "turn": 1
+    },
+    {
+      "cost_usd": 0.002473,
+      "input_tokens": 2333,
+      "latency_seconds": 0.8279999999995198,
+      "output_tokens": 28,
+      "turn": 2
+    }
+  ],
+  "task_id": "T003",
+  "tool_calls": [
+    {
+      "tool_input": {
+        "city": null,
+        "follow_up_due_within_days": null,
+        "has_open_quote": null,
+        "name_contains": "Eastwood Periodontics",
+        "no_visit_in_days": null,
+        "specialty": null,
+        "status": null,
+        "zip": null
+      },
+      "tool_name": "search_offices",
+      "tool_result": {
+        "offices": [
+          {
+            "city": "Rockport",
+            "id": "OFF-0098",
+            "last_visit_date": null,
+            "name": "Eastwood Periodontics",
+            "specialty": "periodontic",
+            "status": "customer",
+            "zip": "78131"
+          }
+        ],
+        "total_matches": 1,
+        "truncated": false
+      },
+      "turn": 1
+    }
+  ]
+}

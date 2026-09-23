@@ -1,0 +1,62 @@
+{
+  "config_name": "sonnet-v1",
+  "error": null,
+  "final_answer": {
+    "needs_clarification": false,
+    "office_ids": [
+      ":parameter name="
+    ],
+    "text": ">:call\n>"
+  },
+  "hit_max_turns": false,
+  "model": "claude-sonnet-5",
+  "requests": [
+    {
+      "cost_usd": 0.009832,
+      "input_tokens": 2056,
+      "latency_seconds": 24.98399999999856,
+      "output_tokens": 572,
+      "turn": 1
+    }
+  ],
+  "task_id": "T024",
+  "tool_calls": [
+    {
+      "tool_input": {
+        "city": "</antml parameter>\n",
+        "follow_up_due_within_days": 14,
+        "has_open_quote": null,
+        "name_contains": "</antml parameter>\n<parameter name=\"city\">",
+        "no_visit_in_days": null,
+        "specialty": null,
+        "status": "customer",
+        "zip": "</antml parameter >\n\nLet me redo this properly.\n\n<invoke name=\"search_offices\">\n<parameter name=\"name_contains\">null"
+      },
+      "tool_name": "search_offices",
+      "tool_result": {
+        "offices": [],
+        "total_matches": 0,
+        "truncated": false
+      },
+      "turn": 1
+    },
+    {
+      "tool_input": {
+        "needs_clarification": false,
+        "office_ids": [
+          ":parameter name="
+        ],
+        "text": ">:call\n>"
+      },
+      "tool_name": "final_answer",
+      "tool_result": {
+        "needs_clarification": false,
+        "office_ids": [
+          ":parameter name="
+        ],
+        "text": ">:call\n>"
+      },
+      "turn": 1
+    }
+  ]
+}

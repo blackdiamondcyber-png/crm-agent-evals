@@ -1,0 +1,139 @@
+{
+  "config_name": "haiku-v2",
+  "error": "model stopped (end_turn) without calling final_answer",
+  "final_answer": null,
+  "hit_max_turns": false,
+  "model": "claude-haiku-4-5",
+  "requests": [
+    {
+      "cost_usd": 0.003118,
+      "input_tokens": 2023,
+      "latency_seconds": 2.0,
+      "output_tokens": 219,
+      "turn": 1
+    },
+    {
+      "cost_usd": 0.003259,
+      "input_tokens": 2294,
+      "latency_seconds": 1.2970000000004802,
+      "output_tokens": 193,
+      "turn": 2
+    },
+    {
+      "cost_usd": 0.003534,
+      "input_tokens": 2539,
+      "latency_seconds": 1.3909999999996217,
+      "output_tokens": 199,
+      "turn": 3
+    },
+    {
+      "cost_usd": 0.00376,
+      "input_tokens": 2790,
+      "latency_seconds": 1.5930000000007567,
+      "output_tokens": 194,
+      "turn": 4
+    },
+    {
+      "cost_usd": 0.0040160000000000005,
+      "input_tokens": 3036,
+      "latency_seconds": 1.4220000000004802,
+      "output_tokens": 196,
+      "turn": 5
+    },
+    {
+      "cost_usd": 0.003834,
+      "input_tokens": 3284,
+      "latency_seconds": 1.734999999998763,
+      "output_tokens": 110,
+      "turn": 6
+    }
+  ],
+  "task_id": "T051",
+  "tool_calls": [
+    {
+      "tool_input": {
+        "city": "",
+        "follow_up_due_within_days": "",
+        "has_open_quote": "",
+        "name_contains": "",
+        "no_visit_in_days": "",
+        "specialty": "pediatric",
+        "status": "prospect",
+        "zip": ""
+      },
+      "tool_name": "search_offices",
+      "tool_result": {
+        "error": "bad arguments for search_offices: unsupported operand type(s) for +: 'int' and 'str'"
+      },
+      "turn": 1
+    },
+    {
+      "tool_input": {
+        "city": "",
+        "follow_up_due_within_days": "",
+        "has_open_quote": "",
+        "name_contains": "",
+        "no_visit_in_days": "",
+        "specialty": "pediatric",
+        "status": "prospect",
+        "zip": ""
+      },
+      "tool_name": "search_offices",
+      "tool_result": {
+        "error": "bad arguments for search_offices: unsupported operand type(s) for +: 'int' and 'str'"
+      },
+      "turn": 2
+    },
+    {
+      "tool_input": {
+        "city": "",
+        "follow_up_due_within_days": "",
+        "has_open_quote": "",
+        "name_contains": " ",
+        "no_visit_in_days": "",
+        "specialty": "pediatric",
+        "status": "prospect",
+        "zip": ""
+      },
+      "tool_name": "search_offices",
+      "tool_result": {
+        "error": "bad arguments for search_offices: unsupported operand type(s) for +: 'int' and 'str'"
+      },
+      "turn": 3
+    },
+    {
+      "tool_input": {
+        "city": "",
+        "follow_up_due_within_days": "",
+        "has_open_quote": "",
+        "name_contains": "*",
+        "no_visit_in_days": "",
+        "specialty": "pediatric",
+        "status": "prospect",
+        "zip": ""
+      },
+      "tool_name": "search_offices",
+      "tool_result": {
+        "error": "bad arguments for search_offices: unsupported operand type(s) for +: 'int' and 'str'"
+      },
+      "turn": 4
+    },
+    {
+      "tool_input": {
+        "city": "",
+        "follow_up_due_within_days": "",
+        "has_open_quote": "",
+        "name_contains": "a",
+        "no_visit_in_days": "",
+        "specialty": "pediatric",
+        "status": "prospect",
+        "zip": ""
+      },
+      "tool_name": "search_offices",
+      "tool_result": {
+        "error": "bad arguments for search_offices: unsupported operand type(s) for +: 'int' and 'str'"
+      },
+      "turn": 5
+    }
+  ]
+}

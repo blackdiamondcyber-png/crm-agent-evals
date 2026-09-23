@@ -250,14 +250,16 @@ def make_multi_step_tasks(
         )
     )
 
-    # 2. Prospect with an open quote, least recently visited (nulls count as longest).
+    # 2. Prospect with an open quote, visited longest ago. Offices never visited are
+    # excluded: the first full run showed twelve of them tie for "longest", which made
+    # the old single expected answer arbitrary.
     ids = _query_ids(
         conn,
         """
         SELECT o.id FROM offices o
         JOIN quotes q ON q.office_id = o.id
-        WHERE o.status = 'prospect' AND q.status = 'open'
-        ORDER BY (o.last_visit_date IS NOT NULL), o.last_visit_date ASC, o.id ASC LIMIT 1
+        WHERE o.status = 'prospect' AND q.status = 'open' AND o.last_visit_date IS NOT NULL
+        ORDER BY o.last_visit_date ASC, o.id ASC LIMIT 1
         """,
     )
     tasks.append(
@@ -265,8 +267,8 @@ def make_multi_step_tasks(
             id="",
             category="multi_step",
             prompt=(
-                "Of my prospects with an open quote, which one have I gone the longest "
-                "without visiting?"
+                "Of my prospects with an open quote that I have visited at least once, "
+                "which one did I visit longest ago?"
             ),
             expected={"office_ids": ids},
         )

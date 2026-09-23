@@ -1,0 +1,124 @@
+{
+  "config_name": "sonnet-v1",
+  "error": null,
+  "final_answer": {
+    "needs_clarification": false,
+    "office_ids": [
+      "OFF-0091"
+    ],
+    "text": "Northgate Oral & Maxillofacial Surgery (OFF-0091, located in Fairview) has a specialty of oral_surgery."
+  },
+  "hit_max_turns": false,
+  "model": "claude-sonnet-5",
+  "requests": [
+    {
+      "cost_usd": 0.0063820000000000005,
+      "input_tokens": 2066,
+      "latency_seconds": 47.04699999999866,
+      "output_tokens": 225,
+      "turn": 1
+    },
+    {
+      "cost_usd": 0.007592,
+      "input_tokens": 2796,
+      "latency_seconds": 2.938000000000102,
+      "output_tokens": 200,
+      "turn": 2
+    }
+  ],
+  "task_id": "T001",
+  "tool_calls": [
+    {
+      "tool_input": {
+        "city": null,
+        "follow_up_due_within_days": null,
+        "has_open_quote": null,
+        "name_contains": "Northgate",
+        "no_visit_in_days": null,
+        "specialty": null,
+        "status": null,
+        "zip": null
+      },
+      "tool_name": "search_offices",
+      "tool_result": {
+        "offices": [
+          {
+            "city": "Fairview",
+            "id": "OFF-0010",
+            "last_visit_date": null,
+            "name": "Northgate Orthodontic Center",
+            "specialty": "orthodontic",
+            "status": "customer",
+            "zip": "97702"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0038",
+            "last_visit_date": null,
+            "name": "Northgate Pediatric Dental Care",
+            "specialty": "pediatric",
+            "status": "prospect",
+            "zip": "30303"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0091",
+            "last_visit_date": "2026-08-03",
+            "name": "Northgate Oral & Maxillofacial Surgery",
+            "specialty": "oral_surgery",
+            "status": "customer",
+            "zip": "97702"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0102",
+            "last_visit_date": null,
+            "name": "Northgate Oral Surgery",
+            "specialty": "oral_surgery",
+            "status": "lost",
+            "zip": "97701"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0112",
+            "last_visit_date": null,
+            "name": "Northgate Kids Dental",
+            "specialty": "pediatric",
+            "status": "prospect",
+            "zip": "60421"
+          },
+          {
+            "city": "Cedar Falls",
+            "id": "OFF-0113",
+            "last_visit_date": "2025-10-22",
+            "name": "Northgate Periodontics",
+            "specialty": "periodontic",
+            "status": "customer",
+            "zip": "50613"
+          }
+        ],
+        "total_matches": 6,
+        "truncated": false
+      },
+      "turn": 1
+    },
+    {
+      "tool_input": {
+        "needs_clarification": false,
+        "office_ids": [
+          "OFF-0091"
+        ],
+        "text": "Northgate Oral & Maxillofacial Surgery (OFF-0091, located in Fairview) has a specialty of oral_surgery."
+      },
+      "tool_name": "final_answer",
+      "tool_result": {
+        "needs_clarification": false,
+        "office_ids": [
+          "OFF-0091"
+        ],
+        "text": "Northgate Oral & Maxillofacial Surgery (OFF-0091, located in Fairview) has a specialty of oral_surgery."
+      },
+      "turn": 2
+    }
+  ]
+}

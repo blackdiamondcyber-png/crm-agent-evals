@@ -1,0 +1,45 @@
+{
+  "config_name": "haiku-v2",
+  "error": "model stopped (end_turn) without calling final_answer",
+  "final_answer": null,
+  "hit_max_turns": false,
+  "model": "claude-haiku-4-5",
+  "requests": [
+    {
+      "cost_usd": 0.003096,
+      "input_tokens": 2021,
+      "latency_seconds": 1.6880000000001019,
+      "output_tokens": 215,
+      "turn": 1
+    },
+    {
+      "cost_usd": 0.002475,
+      "input_tokens": 2265,
+      "latency_seconds": 0.8900000000012369,
+      "output_tokens": 42,
+      "turn": 2
+    }
+  ],
+  "task_id": "T044",
+  "tool_calls": [
+    {
+      "tool_input": {
+        "city": null,
+        "follow_up_due_within_days": null,
+        "has_open_quote": null,
+        "name_contains": "Bluepine Periodontics",
+        "no_visit_in_days": null,
+        "specialty": null,
+        "status": null,
+        "zip": null
+      },
+      "tool_name": "search_offices",
+      "tool_result": {
+        "offices": [],
+        "total_matches": 0,
+        "truncated": false
+      },
+      "turn": 1
+    }
+  ]
+}

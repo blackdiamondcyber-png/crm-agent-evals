@@ -1,0 +1,124 @@
+{
+  "config_name": "haiku-v2",
+  "error": "model stopped (end_turn) without calling final_answer",
+  "final_answer": null,
+  "hit_max_turns": false,
+  "model": "claude-haiku-4-5",
+  "requests": [
+    {
+      "cost_usd": 0.003111,
+      "input_tokens": 2026,
+      "latency_seconds": 1.7960000000002765,
+      "output_tokens": 217,
+      "turn": 1
+    },
+    {
+      "cost_usd": 0.0033100000000000004,
+      "input_tokens": 2295,
+      "latency_seconds": 1.360000000000582,
+      "output_tokens": 203,
+      "turn": 2
+    },
+    {
+      "cost_usd": 0.003626,
+      "input_tokens": 2901,
+      "latency_seconds": 1.4369999999998981,
+      "output_tokens": 145,
+      "turn": 3
+    }
+  ],
+  "task_id": "T053",
+  "tool_calls": [
+    {
+      "tool_input": {
+        "city": "Fairview",
+        "follow_up_due_within_days": "",
+        "has_open_quote": "",
+        "name_contains": "",
+        "no_visit_in_days": "",
+        "specialty": "",
+        "status": "lost",
+        "zip": ""
+      },
+      "tool_name": "search_offices",
+      "tool_result": {
+        "error": "bad arguments for search_offices: unsupported operand type(s) for +: 'int' and 'str'"
+      },
+      "turn": 1
+    },
+    {
+      "tool_input": {
+        "city": "Fairview",
+        "follow_up_due_within_days": null,
+        "has_open_quote": null,
+        "name_contains": "",
+        "no_visit_in_days": null,
+        "specialty": null,
+        "status": "lost",
+        "zip": null
+      },
+      "tool_name": "search_offices",
+      "tool_result": {
+        "offices": [
+          {
+            "city": "Fairview",
+            "id": "OFF-0035",
+            "last_visit_date": "2026-07-27",
+            "name": "Crescent Periodontal Associates",
+            "specialty": "periodontic",
+            "status": "lost",
+            "zip": "97701"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0054",
+            "last_visit_date": "2025-10-08",
+            "name": "Fairhaven Oral & Maxillofacial Surgery",
+            "specialty": "oral_surgery",
+            "status": "lost",
+            "zip": "97702"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0081",
+            "last_visit_date": null,
+            "name": "Sunrise Braces & Orthodontics",
+            "specialty": "orthodontic",
+            "status": "lost",
+            "zip": "97702"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0084",
+            "last_visit_date": null,
+            "name": "Foothill Oral Surgery",
+            "specialty": "oral_surgery",
+            "status": "lost",
+            "zip": "97701"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0102",
+            "last_visit_date": null,
+            "name": "Northgate Oral Surgery",
+            "specialty": "oral_surgery",
+            "status": "lost",
+            "zip": "97701"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0104",
+            "last_visit_date": null,
+            "name": "Crescent Dental",
+            "specialty": "general",
+            "status": "lost",
+            "zip": "97702"
+          }
+        ],
+        "total_matches": 6,
+        "truncated": false
+      },
+      "turn": 2
+    }
+  ]
+}

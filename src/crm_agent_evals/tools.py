@@ -54,6 +54,16 @@ def _no_visit_within(last_visit_date: JSONValue, more_than_days: int) -> bool:
     return (world.TODAY - parsed).days > more_than_days
 
 
+def _offices_with_follow_up_within(conn: sqlite3.Connection, days: int) -> set[str]:
+    cutoff = world.TODAY.toordinal() + days
+    cursor = conn.execute("SELECT office_id, due_date FROM follow_ups")
+    return {
+        str(office_id)
+        for office_id, due in cursor.fetchall()
+        if world.TODAY.toordinal() <= date.fromisoformat(str(due)).toordinal() <= cutoff
+    }
+
+
 def _next_id(conn: sqlite3.Connection, table: str, prefix: str) -> str:
     count = conn.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
     return f"{prefix}-W{count + 1:04d}"
@@ -79,6 +89,7 @@ def office_filter_rows(
     status: str | None = None,
     no_visit_in_days: int | None = None,
     has_open_quote: bool | None = None,
+    follow_up_due_within_days: int | None = None,
 ) -> list[dict[str, JSONValue]]:
     """The full, untruncated filtered set of offices.
 
@@ -107,6 +118,9 @@ def office_filter_rows(
             rows = [r for r in rows if r["id"] in with_quote]
         else:
             rows = [r for r in rows if r["id"] not in with_quote]
+    if follow_up_due_within_days is not None:
+        due = _offices_with_follow_up_within(conn, follow_up_due_within_days)
+        rows = [r for r in rows if r["id"] in due]
     return rows
 
 
@@ -124,6 +138,7 @@ def search_offices(
     status: str | None = None,
     no_visit_in_days: int | None = None,
     has_open_quote: bool | None = None,
+    follow_up_due_within_days: int | None = None,
 ) -> dict[str, JSONValue]:
     rows = office_filter_rows(
         conn,
@@ -134,6 +149,7 @@ def search_offices(
         status=status,
         no_visit_in_days=no_visit_in_days,
         has_open_quote=has_open_quote,
+        follow_up_due_within_days=follow_up_due_within_days,
     )
     total = len(rows)
     limited: list[JSONValue] = [
@@ -309,8 +325,9 @@ _STATUS_LIST = ", ".join(world.OFFICE_STATUSES)
 SEARCH_OFFICES_SCHEMA: dict[str, JSONValue] = {
     "name": "search_offices",
     "description": (
-        "Search offices by name substring, city, ZIP, specialty, status, or visit "
-        "recency. Returns at most 25 matching offices ordered by id, plus the true "
+        "Search offices by name substring, city, ZIP, specialty, status, visit "
+        "recency, open quote, or a follow-up coming due. Returns at most 25 matching "
+        "offices ordered by id, plus the true "
         "total_matches count and a truncated flag, so a broad search can be narrowed "
         "or its count reported honestly instead of treated as complete."
     ),
@@ -343,6 +360,13 @@ SEARCH_OFFICES_SCHEMA: dict[str, JSONValue] = {
                 ),
             },
             "has_open_quote": {"type": ["boolean", "null"]},
+            "follow_up_due_within_days": {
+                "type": ["integer", "null"],
+                "description": (
+                    "Match offices with a scheduled follow-up due between today and "
+                    "this many days from today, inclusive."
+                ),
+            },
         },
         "required": [
             "name_contains",
@@ -352,6 +376,7 @@ SEARCH_OFFICES_SCHEMA: dict[str, JSONValue] = {
             "status",
             "no_visit_in_days",
             "has_open_quote",
+            "follow_up_due_within_days",
         ],
         "additionalProperties": False,
     },
@@ -449,8 +474,9 @@ FINAL_ANSWER_SCHEMA: dict[str, JSONValue] = {
     "name": "final_answer",
     "description": (
         "End the task with your answer. Call this exactly once, as the last tool call. "
-        "office_ids must list every office id (only ids returned by a tool) that your "
-        "answer refers to; leave it empty if none. Set needs_clarification to true "
+        "office_ids must list exactly the offices that answer the request, using only "
+        "ids a tool returned; mention any other office in text only, and leave it empty "
+        "if nothing matches. Set needs_clarification to true "
         "instead of guessing or acting on an ambiguous or under-specified request, and "
         "write nothing in that case."
     ),
@@ -476,6 +502,20 @@ TOOL_SCHEMAS: list[dict[str, JSONValue]] = [
     UPDATE_OFFICE_STATUS_SCHEMA,
     FINAL_ANSWER_SCHEMA,
 ]
+
+
+def tool_schemas(strict: bool) -> list[dict[str, JSONValue]]:
+    """The tool list to send, with or without `strict: true` on every tool.
+
+    claude-haiku-4-5 rejects this seven-tool set in strict mode with a 400
+    "Schema is too complex", so the Haiku config sends the same schemas with
+    strict off. Every tool validates its own input either way (unknown office
+    id, bad or past date), so an invalid call still writes nothing.
+    """
+    if strict:
+        return TOOL_SCHEMAS
+    return [{k: v for k, v in schema.items() if k != "strict"} for schema in TOOL_SCHEMAS]
+
 
 ToolFunction = Callable[..., dict[str, JSONValue]]
 

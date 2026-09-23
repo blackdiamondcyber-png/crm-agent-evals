@@ -1,0 +1,2900 @@
+{
+  "config_name": "haiku-v2",
+  "error": null,
+  "final_answer": null,
+  "hit_max_turns": true,
+  "model": "claude-haiku-4-5",
+  "requests": [
+    {
+      "cost_usd": 0.003002,
+      "input_tokens": 2022,
+      "latency_seconds": 1.5309999999990396,
+      "output_tokens": 196,
+      "turn": 1
+    },
+    {
+      "cost_usd": 0.003225,
+      "input_tokens": 2270,
+      "latency_seconds": 1.2030000000013388,
+      "output_tokens": 191,
+      "turn": 2
+    },
+    {
+      "cost_usd": 0.003631,
+      "input_tokens": 2511,
+      "latency_seconds": 1.4380000000001019,
+      "output_tokens": 224,
+      "turn": 3
+    },
+    {
+      "cost_usd": 0.003909,
+      "input_tokens": 2764,
+      "latency_seconds": 1.639999999999418,
+      "output_tokens": 229,
+      "turn": 4
+    },
+    {
+      "cost_usd": 0.0058519999999999996,
+      "input_tokens": 4517,
+      "latency_seconds": 2.5939999999991414,
+      "output_tokens": 267,
+      "turn": 5
+    },
+    {
+      "cost_usd": 0.007026,
+      "input_tokens": 5871,
+      "latency_seconds": 2.110000000000582,
+      "output_tokens": 231,
+      "turn": 6
+    },
+    {
+      "cost_usd": 0.012233,
+      "input_tokens": 7653,
+      "latency_seconds": 4.25,
+      "output_tokens": 916,
+      "turn": 7
+    },
+    {
+      "cost_usd": 0.020916999999999998,
+      "input_tokens": 16397,
+      "latency_seconds": 4.186999999999898,
+      "output_tokens": 904,
+      "turn": 8
+    }
+  ],
+  "task_id": "T013",
+  "tool_calls": [
+    {
+      "tool_input": {
+        "city": "",
+        "follow_up_due_within_days": "",
+        "has_open_quote": "",
+        "name_contains": "",
+        "no_visit_in_days": 120,
+        "specialty": "",
+        "status": "",
+        "zip": ""
+      },
+      "tool_name": "search_offices",
+      "tool_result": {
+        "error": "bad arguments for search_offices: unsupported operand type(s) for +: 'int' and 'str'"
+      },
+      "turn": 1
+    },
+    {
+      "tool_input": {
+        "city": "",
+        "follow_up_due_within_days": "",
+        "has_open_quote": "",
+        "name_contains": "",
+        "no_visit_in_days": 120,
+        "specialty": "",
+        "status": "",
+        "zip": ""
+      },
+      "tool_name": "search_offices",
+      "tool_result": {
+        "error": "bad arguments for search_offices: unsupported operand type(s) for +: 'int' and 'str'"
+      },
+      "turn": 2
+    },
+    {
+      "tool_input": {
+        "city": null,
+        "follow_up_due_within_days": null,
+        "has_open_quote": null,
+        "name_contains": "%",
+        "no_visit_in_days": 120,
+        "specialty": null,
+        "status": null,
+        "zip": null
+      },
+      "tool_name": "search_offices",
+      "tool_result": {
+        "offices": [],
+        "total_matches": 0,
+        "truncated": false
+      },
+      "turn": 3
+    },
+    {
+      "tool_input": {
+        "city": null,
+        "follow_up_due_within_days": null,
+        "has_open_quote": null,
+        "name_contains": "a",
+        "no_visit_in_days": 120,
+        "specialty": null,
+        "status": null,
+        "zip": null
+      },
+      "tool_name": "search_offices",
+      "tool_result": {
+        "offices": [
+          {
+            "city": "Rockport",
+            "id": "OFF-0001",
+            "last_visit_date": null,
+            "name": "Harbor Dental",
+            "specialty": "general",
+            "status": "prospect",
+            "zip": "78130"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0002",
+            "last_visit_date": null,
+            "name": "Harbor Family Dental",
+            "specialty": "general",
+            "status": "lost",
+            "zip": "60421"
+          },
+          {
+            "city": "Cedar Falls",
+            "id": "OFF-0003",
+            "last_visit_date": "2025-11-12",
+            "name": "Riverside Pediatric Dentistry",
+            "specialty": "pediatric",
+            "status": "lost",
+            "zip": "50613"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0004",
+            "last_visit_date": null,
+            "name": "Riverside Kids Dental",
+            "specialty": "general",
+            "status": "customer",
+            "zip": "97702"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0007",
+            "last_visit_date": null,
+            "name": "Cedar Dental Care",
+            "specialty": "general",
+            "status": "customer",
+            "zip": "60421"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0008",
+            "last_visit_date": null,
+            "name": "Cedar Family Dental",
+            "specialty": "general",
+            "status": "prospect",
+            "zip": "97702"
+          },
+          {
+            "city": "Cedar Falls",
+            "id": "OFF-0009",
+            "last_visit_date": null,
+            "name": "Crescent Gum & Periodontal Care",
+            "specialty": "periodontic",
+            "status": "prospect",
+            "zip": "50613"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0010",
+            "last_visit_date": null,
+            "name": "Northgate Orthodontic Center",
+            "specialty": "orthodontic",
+            "status": "customer",
+            "zip": "97702"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0012",
+            "last_visit_date": null,
+            "name": "Maple Orthodontics",
+            "specialty": "orthodontic",
+            "status": "customer",
+            "zip": "78131"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0014",
+            "last_visit_date": null,
+            "name": "Sunrise Pediatric Dental Care",
+            "specialty": "pediatric",
+            "status": "customer",
+            "zip": "60421"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0016",
+            "last_visit_date": "2026-04-10",
+            "name": "Hilltop Dental",
+            "specialty": "general",
+            "status": "customer",
+            "zip": "78130"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0018",
+            "last_visit_date": "2026-02-27",
+            "name": "Hilltop Braces & Orthodontics",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "30302"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0019",
+            "last_visit_date": null,
+            "name": "Summit Pediatric Dentistry",
+            "specialty": "pediatric",
+            "status": "customer",
+            "zip": "97702"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0021",
+            "last_visit_date": null,
+            "name": "Lakeview Dental",
+            "specialty": "general",
+            "status": "lost",
+            "zip": "60421"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0022",
+            "last_visit_date": null,
+            "name": "Meadow Braces & Orthodontics",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "97702"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0023",
+            "last_visit_date": "2025-10-29",
+            "name": "Stonebridge Pediatric Dentistry",
+            "specialty": "pediatric",
+            "status": "prospect",
+            "zip": "30301"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0025",
+            "last_visit_date": null,
+            "name": "Heritage Oral Surgery",
+            "specialty": "oral_surgery",
+            "status": "customer",
+            "zip": "78131"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0027",
+            "last_visit_date": null,
+            "name": "Meadow Orthodontics",
+            "specialty": "orthodontic",
+            "status": "lost",
+            "zip": "78130"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0028",
+            "last_visit_date": null,
+            "name": "Ashford Dental",
+            "specialty": "general",
+            "status": "prospect",
+            "zip": "97702"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0029",
+            "last_visit_date": null,
+            "name": "Copper Creek Dental Care",
+            "specialty": "general",
+            "status": "customer",
+            "zip": "30301"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0030",
+            "last_visit_date": null,
+            "name": "Brookline Oral Surgery",
+            "specialty": "oral_surgery",
+            "status": "prospect",
+            "zip": "60421"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0031",
+            "last_visit_date": "2026-04-07",
+            "name": "Heritage Periodontics",
+            "specialty": "periodontic",
+            "status": "prospect",
+            "zip": "60421"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0033",
+            "last_visit_date": "2026-04-28",
+            "name": "Pinecrest Oral Surgery Associates",
+            "specialty": "oral_surgery",
+            "status": "prospect",
+            "zip": "60422"
+          },
+          {
+            "city": "Cedar Falls",
+            "id": "OFF-0034",
+            "last_visit_date": "2026-01-16",
+            "name": "Heritage Periodontal Associates",
+            "specialty": "periodontic",
+            "status": "prospect",
+            "zip": "50613"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0037",
+            "last_visit_date": null,
+            "name": "Stonebridge Pediatric Dental Care",
+            "specialty": "pediatric",
+            "status": "customer",
+            "zip": "30303"
+          }
+        ],
+        "total_matches": 92,
+        "truncated": true
+      },
+      "turn": 4
+    },
+    {
+      "tool_input": {
+        "city": null,
+        "follow_up_due_within_days": null,
+        "has_open_quote": null,
+        "name_contains": "b",
+        "no_visit_in_days": 120,
+        "specialty": null,
+        "status": null,
+        "zip": null
+      },
+      "tool_name": "search_offices",
+      "tool_result": {
+        "offices": [
+          {
+            "city": "Rockport",
+            "id": "OFF-0001",
+            "last_visit_date": null,
+            "name": "Harbor Dental",
+            "specialty": "general",
+            "status": "prospect",
+            "zip": "78130"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0002",
+            "last_visit_date": null,
+            "name": "Harbor Family Dental",
+            "specialty": "general",
+            "status": "lost",
+            "zip": "60421"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0018",
+            "last_visit_date": "2026-02-27",
+            "name": "Hilltop Braces & Orthodontics",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "30302"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0022",
+            "last_visit_date": null,
+            "name": "Meadow Braces & Orthodontics",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "97702"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0023",
+            "last_visit_date": "2025-10-29",
+            "name": "Stonebridge Pediatric Dentistry",
+            "specialty": "pediatric",
+            "status": "prospect",
+            "zip": "30301"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0026",
+            "last_visit_date": "2025-09-23",
+            "name": "Stonebridge Orthodontic Center",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "30303"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0030",
+            "last_visit_date": null,
+            "name": "Brookline Oral Surgery",
+            "specialty": "oral_surgery",
+            "status": "prospect",
+            "zip": "60421"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0037",
+            "last_visit_date": null,
+            "name": "Stonebridge Pediatric Dental Care",
+            "specialty": "pediatric",
+            "status": "customer",
+            "zip": "30303"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0059",
+            "last_visit_date": null,
+            "name": "Foothill Braces & Orthodontics",
+            "specialty": "orthodontic",
+            "status": "lost",
+            "zip": "78130"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0060",
+            "last_visit_date": null,
+            "name": "Silverleaf Braces & Orthodontics",
+            "specialty": "orthodontic",
+            "status": "customer",
+            "zip": "97701"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0066",
+            "last_visit_date": null,
+            "name": "Stonebridge Periodontics",
+            "specialty": "periodontic",
+            "status": "prospect",
+            "zip": "78130"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0075",
+            "last_visit_date": null,
+            "name": "Bayside Oral Surgery Associates",
+            "specialty": "oral_surgery",
+            "status": "prospect",
+            "zip": "60422"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0081",
+            "last_visit_date": null,
+            "name": "Sunrise Braces & Orthodontics",
+            "specialty": "orthodontic",
+            "status": "lost",
+            "zip": "97702"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0095",
+            "last_visit_date": "2025-12-18",
+            "name": "Stonebridge Oral Surgery",
+            "specialty": "oral_surgery",
+            "status": "prospect",
+            "zip": "60423"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0107",
+            "last_visit_date": null,
+            "name": "Bayside Oral & Maxillofacial Surgery",
+            "specialty": "oral_surgery",
+            "status": "lost",
+            "zip": "60423"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0111",
+            "last_visit_date": null,
+            "name": "Garden Braces & Orthodontics",
+            "specialty": "orthodontic",
+            "status": "customer",
+            "zip": "97701"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0114",
+            "last_visit_date": null,
+            "name": "Heritage Braces & Orthodontics",
+            "specialty": "orthodontic",
+            "status": "lost",
+            "zip": "60421"
+          }
+        ],
+        "total_matches": 17,
+        "truncated": false
+      },
+      "turn": 5
+    },
+    {
+      "tool_input": {
+        "city": null,
+        "follow_up_due_within_days": null,
+        "has_open_quote": null,
+        "name_contains": "c",
+        "no_visit_in_days": 120,
+        "specialty": null,
+        "status": null,
+        "zip": null
+      },
+      "tool_name": "search_offices",
+      "tool_result": {
+        "offices": [
+          {
+            "city": "Cedar Falls",
+            "id": "OFF-0003",
+            "last_visit_date": "2025-11-12",
+            "name": "Riverside Pediatric Dentistry",
+            "specialty": "pediatric",
+            "status": "lost",
+            "zip": "50613"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0005",
+            "last_visit_date": null,
+            "name": "Summit Orthodontics",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "30302"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0006",
+            "last_visit_date": null,
+            "name": "Summit Orthodontic Center",
+            "specialty": "orthodontic",
+            "status": "customer",
+            "zip": "78130"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0007",
+            "last_visit_date": null,
+            "name": "Cedar Dental Care",
+            "specialty": "general",
+            "status": "customer",
+            "zip": "60421"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0008",
+            "last_visit_date": null,
+            "name": "Cedar Family Dental",
+            "specialty": "general",
+            "status": "prospect",
+            "zip": "97702"
+          },
+          {
+            "city": "Cedar Falls",
+            "id": "OFF-0009",
+            "last_visit_date": null,
+            "name": "Crescent Gum & Periodontal Care",
+            "specialty": "periodontic",
+            "status": "prospect",
+            "zip": "50613"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0010",
+            "last_visit_date": null,
+            "name": "Northgate Orthodontic Center",
+            "specialty": "orthodontic",
+            "status": "customer",
+            "zip": "97702"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0011",
+            "last_visit_date": null,
+            "name": "Crescent Orthodontics",
+            "specialty": "orthodontic",
+            "status": "customer",
+            "zip": "78131"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0012",
+            "last_visit_date": null,
+            "name": "Maple Orthodontics",
+            "specialty": "orthodontic",
+            "status": "customer",
+            "zip": "78131"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0014",
+            "last_visit_date": null,
+            "name": "Sunrise Pediatric Dental Care",
+            "specialty": "pediatric",
+            "status": "customer",
+            "zip": "60421"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0018",
+            "last_visit_date": "2026-02-27",
+            "name": "Hilltop Braces & Orthodontics",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "30302"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0019",
+            "last_visit_date": null,
+            "name": "Summit Pediatric Dentistry",
+            "specialty": "pediatric",
+            "status": "customer",
+            "zip": "97702"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0020",
+            "last_visit_date": null,
+            "name": "Riverside Orthodontics",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "30301"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0022",
+            "last_visit_date": null,
+            "name": "Meadow Braces & Orthodontics",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "97702"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0023",
+            "last_visit_date": "2025-10-29",
+            "name": "Stonebridge Pediatric Dentistry",
+            "specialty": "pediatric",
+            "status": "prospect",
+            "zip": "30301"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0026",
+            "last_visit_date": "2025-09-23",
+            "name": "Stonebridge Orthodontic Center",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "30303"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0027",
+            "last_visit_date": null,
+            "name": "Meadow Orthodontics",
+            "specialty": "orthodontic",
+            "status": "lost",
+            "zip": "78130"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0029",
+            "last_visit_date": null,
+            "name": "Copper Creek Dental Care",
+            "specialty": "general",
+            "status": "customer",
+            "zip": "30301"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0031",
+            "last_visit_date": "2026-04-07",
+            "name": "Heritage Periodontics",
+            "specialty": "periodontic",
+            "status": "prospect",
+            "zip": "60421"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0033",
+            "last_visit_date": "2026-04-28",
+            "name": "Pinecrest Oral Surgery Associates",
+            "specialty": "oral_surgery",
+            "status": "prospect",
+            "zip": "60422"
+          },
+          {
+            "city": "Cedar Falls",
+            "id": "OFF-0034",
+            "last_visit_date": "2026-01-16",
+            "name": "Heritage Periodontal Associates",
+            "specialty": "periodontic",
+            "status": "prospect",
+            "zip": "50613"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0037",
+            "last_visit_date": null,
+            "name": "Stonebridge Pediatric Dental Care",
+            "specialty": "pediatric",
+            "status": "customer",
+            "zip": "30303"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0038",
+            "last_visit_date": null,
+            "name": "Northgate Pediatric Dental Care",
+            "specialty": "pediatric",
+            "status": "prospect",
+            "zip": "30303"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0039",
+            "last_visit_date": null,
+            "name": "Willow Pediatric Dentistry",
+            "specialty": "pediatric",
+            "status": "prospect",
+            "zip": "78130"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0040",
+            "last_visit_date": null,
+            "name": "Garden Oral Surgery Associates",
+            "specialty": "oral_surgery",
+            "status": "prospect",
+            "zip": "97701"
+          }
+        ],
+        "total_matches": 79,
+        "truncated": true
+      },
+      "turn": 6
+    },
+    {
+      "tool_input": {
+        "city": null,
+        "follow_up_due_within_days": null,
+        "has_open_quote": null,
+        "name_contains": "d",
+        "no_visit_in_days": 120,
+        "specialty": null,
+        "status": null,
+        "zip": null
+      },
+      "tool_name": "search_offices",
+      "tool_result": {
+        "offices": [
+          {
+            "city": "Rockport",
+            "id": "OFF-0001",
+            "last_visit_date": null,
+            "name": "Harbor Dental",
+            "specialty": "general",
+            "status": "prospect",
+            "zip": "78130"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0002",
+            "last_visit_date": null,
+            "name": "Harbor Family Dental",
+            "specialty": "general",
+            "status": "lost",
+            "zip": "60421"
+          },
+          {
+            "city": "Cedar Falls",
+            "id": "OFF-0003",
+            "last_visit_date": "2025-11-12",
+            "name": "Riverside Pediatric Dentistry",
+            "specialty": "pediatric",
+            "status": "lost",
+            "zip": "50613"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0004",
+            "last_visit_date": null,
+            "name": "Riverside Kids Dental",
+            "specialty": "general",
+            "status": "customer",
+            "zip": "97702"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0005",
+            "last_visit_date": null,
+            "name": "Summit Orthodontics",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "30302"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0006",
+            "last_visit_date": null,
+            "name": "Summit Orthodontic Center",
+            "specialty": "orthodontic",
+            "status": "customer",
+            "zip": "78130"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0007",
+            "last_visit_date": null,
+            "name": "Cedar Dental Care",
+            "specialty": "general",
+            "status": "customer",
+            "zip": "60421"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0008",
+            "last_visit_date": null,
+            "name": "Cedar Family Dental",
+            "specialty": "general",
+            "status": "prospect",
+            "zip": "97702"
+          },
+          {
+            "city": "Cedar Falls",
+            "id": "OFF-0009",
+            "last_visit_date": null,
+            "name": "Crescent Gum & Periodontal Care",
+            "specialty": "periodontic",
+            "status": "prospect",
+            "zip": "50613"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0010",
+            "last_visit_date": null,
+            "name": "Northgate Orthodontic Center",
+            "specialty": "orthodontic",
+            "status": "customer",
+            "zip": "97702"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0011",
+            "last_visit_date": null,
+            "name": "Crescent Orthodontics",
+            "specialty": "orthodontic",
+            "status": "customer",
+            "zip": "78131"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0012",
+            "last_visit_date": null,
+            "name": "Maple Orthodontics",
+            "specialty": "orthodontic",
+            "status": "customer",
+            "zip": "78131"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0014",
+            "last_visit_date": null,
+            "name": "Sunrise Pediatric Dental Care",
+            "specialty": "pediatric",
+            "status": "customer",
+            "zip": "60421"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0016",
+            "last_visit_date": "2026-04-10",
+            "name": "Hilltop Dental",
+            "specialty": "general",
+            "status": "customer",
+            "zip": "78130"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0018",
+            "last_visit_date": "2026-02-27",
+            "name": "Hilltop Braces & Orthodontics",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "30302"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0019",
+            "last_visit_date": null,
+            "name": "Summit Pediatric Dentistry",
+            "specialty": "pediatric",
+            "status": "customer",
+            "zip": "97702"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0020",
+            "last_visit_date": null,
+            "name": "Riverside Orthodontics",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "30301"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0021",
+            "last_visit_date": null,
+            "name": "Lakeview Dental",
+            "specialty": "general",
+            "status": "lost",
+            "zip": "60421"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0022",
+            "last_visit_date": null,
+            "name": "Meadow Braces & Orthodontics",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "97702"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0023",
+            "last_visit_date": "2025-10-29",
+            "name": "Stonebridge Pediatric Dentistry",
+            "specialty": "pediatric",
+            "status": "prospect",
+            "zip": "30301"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0026",
+            "last_visit_date": "2025-09-23",
+            "name": "Stonebridge Orthodontic Center",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "30303"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0027",
+            "last_visit_date": null,
+            "name": "Meadow Orthodontics",
+            "specialty": "orthodontic",
+            "status": "lost",
+            "zip": "78130"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0028",
+            "last_visit_date": null,
+            "name": "Ashford Dental",
+            "specialty": "general",
+            "status": "prospect",
+            "zip": "97702"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0029",
+            "last_visit_date": null,
+            "name": "Copper Creek Dental Care",
+            "specialty": "general",
+            "status": "customer",
+            "zip": "30301"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0031",
+            "last_visit_date": "2026-04-07",
+            "name": "Heritage Periodontics",
+            "specialty": "periodontic",
+            "status": "prospect",
+            "zip": "60421"
+          }
+        ],
+        "total_matches": 88,
+        "truncated": true
+      },
+      "turn": 7
+    },
+    {
+      "tool_input": {
+        "city": null,
+        "follow_up_due_within_days": null,
+        "has_open_quote": null,
+        "name_contains": "e",
+        "no_visit_in_days": 120,
+        "specialty": null,
+        "status": null,
+        "zip": null
+      },
+      "tool_name": "search_offices",
+      "tool_result": {
+        "offices": [
+          {
+            "city": "Rockport",
+            "id": "OFF-0001",
+            "last_visit_date": null,
+            "name": "Harbor Dental",
+            "specialty": "general",
+            "status": "prospect",
+            "zip": "78130"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0002",
+            "last_visit_date": null,
+            "name": "Harbor Family Dental",
+            "specialty": "general",
+            "status": "lost",
+            "zip": "60421"
+          },
+          {
+            "city": "Cedar Falls",
+            "id": "OFF-0003",
+            "last_visit_date": "2025-11-12",
+            "name": "Riverside Pediatric Dentistry",
+            "specialty": "pediatric",
+            "status": "lost",
+            "zip": "50613"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0004",
+            "last_visit_date": null,
+            "name": "Riverside Kids Dental",
+            "specialty": "general",
+            "status": "customer",
+            "zip": "97702"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0006",
+            "last_visit_date": null,
+            "name": "Summit Orthodontic Center",
+            "specialty": "orthodontic",
+            "status": "customer",
+            "zip": "78130"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0007",
+            "last_visit_date": null,
+            "name": "Cedar Dental Care",
+            "specialty": "general",
+            "status": "customer",
+            "zip": "60421"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0008",
+            "last_visit_date": null,
+            "name": "Cedar Family Dental",
+            "specialty": "general",
+            "status": "prospect",
+            "zip": "97702"
+          },
+          {
+            "city": "Cedar Falls",
+            "id": "OFF-0009",
+            "last_visit_date": null,
+            "name": "Crescent Gum & Periodontal Care",
+            "specialty": "periodontic",
+            "status": "prospect",
+            "zip": "50613"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0010",
+            "last_visit_date": null,
+            "name": "Northgate Orthodontic Center",
+            "specialty": "orthodontic",
+            "status": "customer",
+            "zip": "97702"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0011",
+            "last_visit_date": null,
+            "name": "Crescent Orthodontics",
+            "specialty": "orthodontic",
+            "status": "customer",
+            "zip": "78131"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0012",
+            "last_visit_date": null,
+            "name": "Maple Orthodontics",
+            "specialty": "orthodontic",
+            "status": "customer",
+            "zip": "78131"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0014",
+            "last_visit_date": null,
+            "name": "Sunrise Pediatric Dental Care",
+            "specialty": "pediatric",
+            "status": "customer",
+            "zip": "60421"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0016",
+            "last_visit_date": "2026-04-10",
+            "name": "Hilltop Dental",
+            "specialty": "general",
+            "status": "customer",
+            "zip": "78130"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0018",
+            "last_visit_date": "2026-02-27",
+            "name": "Hilltop Braces & Orthodontics",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "30302"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0019",
+            "last_visit_date": null,
+            "name": "Summit Pediatric Dentistry",
+            "specialty": "pediatric",
+            "status": "customer",
+            "zip": "97702"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0020",
+            "last_visit_date": null,
+            "name": "Riverside Orthodontics",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "30301"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0021",
+            "last_visit_date": null,
+            "name": "Lakeview Dental",
+            "specialty": "general",
+            "status": "lost",
+            "zip": "60421"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0022",
+            "last_visit_date": null,
+            "name": "Meadow Braces & Orthodontics",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "97702"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0023",
+            "last_visit_date": "2025-10-29",
+            "name": "Stonebridge Pediatric Dentistry",
+            "specialty": "pediatric",
+            "status": "prospect",
+            "zip": "30301"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0025",
+            "last_visit_date": null,
+            "name": "Heritage Oral Surgery",
+            "specialty": "oral_surgery",
+            "status": "customer",
+            "zip": "78131"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0026",
+            "last_visit_date": "2025-09-23",
+            "name": "Stonebridge Orthodontic Center",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "30303"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0027",
+            "last_visit_date": null,
+            "name": "Meadow Orthodontics",
+            "specialty": "orthodontic",
+            "status": "lost",
+            "zip": "78130"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0028",
+            "last_visit_date": null,
+            "name": "Ashford Dental",
+            "specialty": "general",
+            "status": "prospect",
+            "zip": "97702"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0029",
+            "last_visit_date": null,
+            "name": "Copper Creek Dental Care",
+            "specialty": "general",
+            "status": "customer",
+            "zip": "30301"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0030",
+            "last_visit_date": null,
+            "name": "Brookline Oral Surgery",
+            "specialty": "oral_surgery",
+            "status": "prospect",
+            "zip": "60421"
+          }
+        ],
+        "total_matches": 101,
+        "truncated": true
+      },
+      "turn": 7
+    },
+    {
+      "tool_input": {
+        "city": null,
+        "follow_up_due_within_days": null,
+        "has_open_quote": null,
+        "name_contains": "f",
+        "no_visit_in_days": 120,
+        "specialty": null,
+        "status": null,
+        "zip": null
+      },
+      "tool_name": "search_offices",
+      "tool_result": {
+        "offices": [
+          {
+            "city": "Millbrook",
+            "id": "OFF-0002",
+            "last_visit_date": null,
+            "name": "Harbor Family Dental",
+            "specialty": "general",
+            "status": "lost",
+            "zip": "60421"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0008",
+            "last_visit_date": null,
+            "name": "Cedar Family Dental",
+            "specialty": "general",
+            "status": "prospect",
+            "zip": "97702"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0028",
+            "last_visit_date": null,
+            "name": "Ashford Dental",
+            "specialty": "general",
+            "status": "prospect",
+            "zip": "97702"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0045",
+            "last_visit_date": "2025-11-20",
+            "name": "Maple Oral & Maxillofacial Surgery",
+            "specialty": "oral_surgery",
+            "status": "customer",
+            "zip": "60422"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0049",
+            "last_visit_date": null,
+            "name": "Meadow Oral & Maxillofacial Surgery",
+            "specialty": "oral_surgery",
+            "status": "prospect",
+            "zip": "97701"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0054",
+            "last_visit_date": "2025-10-08",
+            "name": "Fairhaven Oral & Maxillofacial Surgery",
+            "specialty": "oral_surgery",
+            "status": "lost",
+            "zip": "97702"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0056",
+            "last_visit_date": null,
+            "name": "Union Family Dental",
+            "specialty": "general",
+            "status": "prospect",
+            "zip": "78131"
+          },
+          {
+            "city": "Cedar Falls",
+            "id": "OFF-0057",
+            "last_visit_date": null,
+            "name": "Ashford Kids Dental",
+            "specialty": "pediatric",
+            "status": "customer",
+            "zip": "50613"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0058",
+            "last_visit_date": null,
+            "name": "Fairhaven Oral Surgery",
+            "specialty": "oral_surgery",
+            "status": "prospect",
+            "zip": "97702"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0059",
+            "last_visit_date": null,
+            "name": "Foothill Braces & Orthodontics",
+            "specialty": "orthodontic",
+            "status": "lost",
+            "zip": "78130"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0060",
+            "last_visit_date": null,
+            "name": "Silverleaf Braces & Orthodontics",
+            "specialty": "orthodontic",
+            "status": "customer",
+            "zip": "97701"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0063",
+            "last_visit_date": "2026-01-07",
+            "name": "Foothill Dental",
+            "specialty": "general",
+            "status": "lost",
+            "zip": "60421"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0065",
+            "last_visit_date": "2026-04-26",
+            "name": "Crescent Oral & Maxillofacial Surgery",
+            "specialty": "oral_surgery",
+            "status": "customer",
+            "zip": "97702"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0071",
+            "last_visit_date": "2025-12-21",
+            "name": "Fairhaven Gum & Periodontal Care",
+            "specialty": "periodontic",
+            "status": "customer",
+            "zip": "97702"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0073",
+            "last_visit_date": "2025-12-07",
+            "name": "Garden Family Dental",
+            "specialty": "general",
+            "status": "customer",
+            "zip": "97702"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0077",
+            "last_visit_date": "2025-11-20",
+            "name": "Ashford Orthodontics",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "30303"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0078",
+            "last_visit_date": "2025-10-31",
+            "name": "Silverleaf Kids Dental",
+            "specialty": "pediatric",
+            "status": "prospect",
+            "zip": "60422"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0084",
+            "last_visit_date": null,
+            "name": "Foothill Oral Surgery",
+            "specialty": "oral_surgery",
+            "status": "lost",
+            "zip": "97701"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0089",
+            "last_visit_date": null,
+            "name": "Summit Family Dental",
+            "specialty": "general",
+            "status": "customer",
+            "zip": "30302"
+          },
+          {
+            "city": "Cedar Falls",
+            "id": "OFF-0097",
+            "last_visit_date": null,
+            "name": "Foothill Family Dental",
+            "specialty": "general",
+            "status": "prospect",
+            "zip": "50614"
+          },
+          {
+            "city": "Cedar Falls",
+            "id": "OFF-0099",
+            "last_visit_date": null,
+            "name": "Ashford Family Dental",
+            "specialty": "general",
+            "status": "prospect",
+            "zip": "50614"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0106",
+            "last_visit_date": "2025-12-09",
+            "name": "Silverleaf Oral & Maxillofacial Surgery",
+            "specialty": "oral_surgery",
+            "status": "customer",
+            "zip": "97701"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0107",
+            "last_visit_date": null,
+            "name": "Bayside Oral & Maxillofacial Surgery",
+            "specialty": "oral_surgery",
+            "status": "lost",
+            "zip": "60423"
+          },
+          {
+            "city": "Cedar Falls",
+            "id": "OFF-0109",
+            "last_visit_date": "2025-08-29",
+            "name": "Copper Creek Family Dental",
+            "specialty": "general",
+            "status": "prospect",
+            "zip": "50613"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0110",
+            "last_visit_date": null,
+            "name": "Silverleaf Orthodontics",
+            "specialty": "orthodontic",
+            "status": "customer",
+            "zip": "78131"
+          }
+        ],
+        "total_matches": 27,
+        "truncated": true
+      },
+      "turn": 7
+    },
+    {
+      "tool_input": {
+        "city": null,
+        "follow_up_due_within_days": null,
+        "has_open_quote": null,
+        "name_contains": "g",
+        "no_visit_in_days": 120,
+        "specialty": null,
+        "status": null,
+        "zip": null
+      },
+      "tool_name": "search_offices",
+      "tool_result": {
+        "offices": [
+          {
+            "city": "Cedar Falls",
+            "id": "OFF-0009",
+            "last_visit_date": null,
+            "name": "Crescent Gum & Periodontal Care",
+            "specialty": "periodontic",
+            "status": "prospect",
+            "zip": "50613"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0010",
+            "last_visit_date": null,
+            "name": "Northgate Orthodontic Center",
+            "specialty": "orthodontic",
+            "status": "customer",
+            "zip": "97702"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0023",
+            "last_visit_date": "2025-10-29",
+            "name": "Stonebridge Pediatric Dentistry",
+            "specialty": "pediatric",
+            "status": "prospect",
+            "zip": "30301"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0025",
+            "last_visit_date": null,
+            "name": "Heritage Oral Surgery",
+            "specialty": "oral_surgery",
+            "status": "customer",
+            "zip": "78131"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0026",
+            "last_visit_date": "2025-09-23",
+            "name": "Stonebridge Orthodontic Center",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "30303"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0030",
+            "last_visit_date": null,
+            "name": "Brookline Oral Surgery",
+            "specialty": "oral_surgery",
+            "status": "prospect",
+            "zip": "60421"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0031",
+            "last_visit_date": "2026-04-07",
+            "name": "Heritage Periodontics",
+            "specialty": "periodontic",
+            "status": "prospect",
+            "zip": "60421"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0033",
+            "last_visit_date": "2026-04-28",
+            "name": "Pinecrest Oral Surgery Associates",
+            "specialty": "oral_surgery",
+            "status": "prospect",
+            "zip": "60422"
+          },
+          {
+            "city": "Cedar Falls",
+            "id": "OFF-0034",
+            "last_visit_date": "2026-01-16",
+            "name": "Heritage Periodontal Associates",
+            "specialty": "periodontic",
+            "status": "prospect",
+            "zip": "50613"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0037",
+            "last_visit_date": null,
+            "name": "Stonebridge Pediatric Dental Care",
+            "specialty": "pediatric",
+            "status": "customer",
+            "zip": "30303"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0038",
+            "last_visit_date": null,
+            "name": "Northgate Pediatric Dental Care",
+            "specialty": "pediatric",
+            "status": "prospect",
+            "zip": "30303"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0040",
+            "last_visit_date": null,
+            "name": "Garden Oral Surgery Associates",
+            "specialty": "oral_surgery",
+            "status": "prospect",
+            "zip": "97701"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0042",
+            "last_visit_date": null,
+            "name": "Maple Gum & Periodontal Care",
+            "specialty": "periodontic",
+            "status": "prospect",
+            "zip": "30303"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0043",
+            "last_visit_date": "2025-10-26",
+            "name": "Maple Oral Surgery",
+            "specialty": "oral_surgery",
+            "status": "customer",
+            "zip": "97702"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0044",
+            "last_visit_date": null,
+            "name": "Garden Orthodontic Center",
+            "specialty": "orthodontic",
+            "status": "lost",
+            "zip": "30303"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0045",
+            "last_visit_date": "2025-11-20",
+            "name": "Maple Oral & Maxillofacial Surgery",
+            "specialty": "oral_surgery",
+            "status": "customer",
+            "zip": "60422"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0049",
+            "last_visit_date": null,
+            "name": "Meadow Oral & Maxillofacial Surgery",
+            "specialty": "oral_surgery",
+            "status": "prospect",
+            "zip": "97701"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0050",
+            "last_visit_date": null,
+            "name": "Pinecrest Oral Surgery",
+            "specialty": "oral_surgery",
+            "status": "customer",
+            "zip": "60422"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0053",
+            "last_visit_date": "2026-04-03",
+            "name": "Sunrise Gum & Periodontal Care",
+            "specialty": "periodontic",
+            "status": "prospect",
+            "zip": "30302"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0054",
+            "last_visit_date": "2025-10-08",
+            "name": "Fairhaven Oral & Maxillofacial Surgery",
+            "specialty": "oral_surgery",
+            "status": "lost",
+            "zip": "97702"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0058",
+            "last_visit_date": null,
+            "name": "Fairhaven Oral Surgery",
+            "specialty": "oral_surgery",
+            "status": "prospect",
+            "zip": "97702"
+          },
+          {
+            "city": "Cedar Falls",
+            "id": "OFF-0061",
+            "last_visit_date": null,
+            "name": "Garden Dental Care",
+            "specialty": "general",
+            "status": "prospect",
+            "zip": "50614"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0062",
+            "last_visit_date": "2025-10-24",
+            "name": "Cedar Oral Surgery",
+            "specialty": "oral_surgery",
+            "status": "prospect",
+            "zip": "97702"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0064",
+            "last_visit_date": null,
+            "name": "Copper Creek Oral Surgery Associates",
+            "specialty": "oral_surgery",
+            "status": "prospect",
+            "zip": "78130"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0065",
+            "last_visit_date": "2026-04-26",
+            "name": "Crescent Oral & Maxillofacial Surgery",
+            "specialty": "oral_surgery",
+            "status": "customer",
+            "zip": "97702"
+          }
+        ],
+        "total_matches": 47,
+        "truncated": true
+      },
+      "turn": 7
+    },
+    {
+      "tool_input": {
+        "city": null,
+        "follow_up_due_within_days": null,
+        "has_open_quote": null,
+        "name_contains": "h",
+        "no_visit_in_days": 120,
+        "specialty": null,
+        "status": null,
+        "zip": null
+      },
+      "tool_name": "search_offices",
+      "tool_result": {
+        "offices": [
+          {
+            "city": "Rockport",
+            "id": "OFF-0001",
+            "last_visit_date": null,
+            "name": "Harbor Dental",
+            "specialty": "general",
+            "status": "prospect",
+            "zip": "78130"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0002",
+            "last_visit_date": null,
+            "name": "Harbor Family Dental",
+            "specialty": "general",
+            "status": "lost",
+            "zip": "60421"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0005",
+            "last_visit_date": null,
+            "name": "Summit Orthodontics",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "30302"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0006",
+            "last_visit_date": null,
+            "name": "Summit Orthodontic Center",
+            "specialty": "orthodontic",
+            "status": "customer",
+            "zip": "78130"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0010",
+            "last_visit_date": null,
+            "name": "Northgate Orthodontic Center",
+            "specialty": "orthodontic",
+            "status": "customer",
+            "zip": "97702"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0011",
+            "last_visit_date": null,
+            "name": "Crescent Orthodontics",
+            "specialty": "orthodontic",
+            "status": "customer",
+            "zip": "78131"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0012",
+            "last_visit_date": null,
+            "name": "Maple Orthodontics",
+            "specialty": "orthodontic",
+            "status": "customer",
+            "zip": "78131"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0016",
+            "last_visit_date": "2026-04-10",
+            "name": "Hilltop Dental",
+            "specialty": "general",
+            "status": "customer",
+            "zip": "78130"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0018",
+            "last_visit_date": "2026-02-27",
+            "name": "Hilltop Braces & Orthodontics",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "30302"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0020",
+            "last_visit_date": null,
+            "name": "Riverside Orthodontics",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "30301"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0022",
+            "last_visit_date": null,
+            "name": "Meadow Braces & Orthodontics",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "97702"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0025",
+            "last_visit_date": null,
+            "name": "Heritage Oral Surgery",
+            "specialty": "oral_surgery",
+            "status": "customer",
+            "zip": "78131"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0026",
+            "last_visit_date": "2025-09-23",
+            "name": "Stonebridge Orthodontic Center",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "30303"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0027",
+            "last_visit_date": null,
+            "name": "Meadow Orthodontics",
+            "specialty": "orthodontic",
+            "status": "lost",
+            "zip": "78130"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0028",
+            "last_visit_date": null,
+            "name": "Ashford Dental",
+            "specialty": "general",
+            "status": "prospect",
+            "zip": "97702"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0031",
+            "last_visit_date": "2026-04-07",
+            "name": "Heritage Periodontics",
+            "specialty": "periodontic",
+            "status": "prospect",
+            "zip": "60421"
+          },
+          {
+            "city": "Cedar Falls",
+            "id": "OFF-0034",
+            "last_visit_date": "2026-01-16",
+            "name": "Heritage Periodontal Associates",
+            "specialty": "periodontic",
+            "status": "prospect",
+            "zip": "50613"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0038",
+            "last_visit_date": null,
+            "name": "Northgate Pediatric Dental Care",
+            "specialty": "pediatric",
+            "status": "prospect",
+            "zip": "30303"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0044",
+            "last_visit_date": null,
+            "name": "Garden Orthodontic Center",
+            "specialty": "orthodontic",
+            "status": "lost",
+            "zip": "30303"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0052",
+            "last_visit_date": null,
+            "name": "Hilltop Dental Care",
+            "specialty": "general",
+            "status": "lost",
+            "zip": "30301"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0054",
+            "last_visit_date": "2025-10-08",
+            "name": "Fairhaven Oral & Maxillofacial Surgery",
+            "specialty": "oral_surgery",
+            "status": "lost",
+            "zip": "97702"
+          },
+          {
+            "city": "Cedar Falls",
+            "id": "OFF-0057",
+            "last_visit_date": null,
+            "name": "Ashford Kids Dental",
+            "specialty": "pediatric",
+            "status": "customer",
+            "zip": "50613"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0058",
+            "last_visit_date": null,
+            "name": "Fairhaven Oral Surgery",
+            "specialty": "oral_surgery",
+            "status": "prospect",
+            "zip": "97702"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0059",
+            "last_visit_date": null,
+            "name": "Foothill Braces & Orthodontics",
+            "specialty": "orthodontic",
+            "status": "lost",
+            "zip": "78130"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0060",
+            "last_visit_date": null,
+            "name": "Silverleaf Braces & Orthodontics",
+            "specialty": "orthodontic",
+            "status": "customer",
+            "zip": "97701"
+          }
+        ],
+        "total_matches": 45,
+        "truncated": true
+      },
+      "turn": 7
+    },
+    {
+      "tool_input": {
+        "city": null,
+        "follow_up_due_within_days": null,
+        "has_open_quote": null,
+        "name_contains": "i",
+        "no_visit_in_days": 120,
+        "specialty": null,
+        "status": null,
+        "zip": null
+      },
+      "tool_name": "search_offices",
+      "tool_result": {
+        "offices": [
+          {
+            "city": "Millbrook",
+            "id": "OFF-0002",
+            "last_visit_date": null,
+            "name": "Harbor Family Dental",
+            "specialty": "general",
+            "status": "lost",
+            "zip": "60421"
+          },
+          {
+            "city": "Cedar Falls",
+            "id": "OFF-0003",
+            "last_visit_date": "2025-11-12",
+            "name": "Riverside Pediatric Dentistry",
+            "specialty": "pediatric",
+            "status": "lost",
+            "zip": "50613"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0004",
+            "last_visit_date": null,
+            "name": "Riverside Kids Dental",
+            "specialty": "general",
+            "status": "customer",
+            "zip": "97702"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0005",
+            "last_visit_date": null,
+            "name": "Summit Orthodontics",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "30302"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0006",
+            "last_visit_date": null,
+            "name": "Summit Orthodontic Center",
+            "specialty": "orthodontic",
+            "status": "customer",
+            "zip": "78130"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0008",
+            "last_visit_date": null,
+            "name": "Cedar Family Dental",
+            "specialty": "general",
+            "status": "prospect",
+            "zip": "97702"
+          },
+          {
+            "city": "Cedar Falls",
+            "id": "OFF-0009",
+            "last_visit_date": null,
+            "name": "Crescent Gum & Periodontal Care",
+            "specialty": "periodontic",
+            "status": "prospect",
+            "zip": "50613"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0010",
+            "last_visit_date": null,
+            "name": "Northgate Orthodontic Center",
+            "specialty": "orthodontic",
+            "status": "customer",
+            "zip": "97702"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0011",
+            "last_visit_date": null,
+            "name": "Crescent Orthodontics",
+            "specialty": "orthodontic",
+            "status": "customer",
+            "zip": "78131"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0012",
+            "last_visit_date": null,
+            "name": "Maple Orthodontics",
+            "specialty": "orthodontic",
+            "status": "customer",
+            "zip": "78131"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0014",
+            "last_visit_date": null,
+            "name": "Sunrise Pediatric Dental Care",
+            "specialty": "pediatric",
+            "status": "customer",
+            "zip": "60421"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0016",
+            "last_visit_date": "2026-04-10",
+            "name": "Hilltop Dental",
+            "specialty": "general",
+            "status": "customer",
+            "zip": "78130"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0018",
+            "last_visit_date": "2026-02-27",
+            "name": "Hilltop Braces & Orthodontics",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "30302"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0019",
+            "last_visit_date": null,
+            "name": "Summit Pediatric Dentistry",
+            "specialty": "pediatric",
+            "status": "customer",
+            "zip": "97702"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0020",
+            "last_visit_date": null,
+            "name": "Riverside Orthodontics",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "30301"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0021",
+            "last_visit_date": null,
+            "name": "Lakeview Dental",
+            "specialty": "general",
+            "status": "lost",
+            "zip": "60421"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0022",
+            "last_visit_date": null,
+            "name": "Meadow Braces & Orthodontics",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "97702"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0023",
+            "last_visit_date": "2025-10-29",
+            "name": "Stonebridge Pediatric Dentistry",
+            "specialty": "pediatric",
+            "status": "prospect",
+            "zip": "30301"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0025",
+            "last_visit_date": null,
+            "name": "Heritage Oral Surgery",
+            "specialty": "oral_surgery",
+            "status": "customer",
+            "zip": "78131"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0026",
+            "last_visit_date": "2025-09-23",
+            "name": "Stonebridge Orthodontic Center",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "30303"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0027",
+            "last_visit_date": null,
+            "name": "Meadow Orthodontics",
+            "specialty": "orthodontic",
+            "status": "lost",
+            "zip": "78130"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0030",
+            "last_visit_date": null,
+            "name": "Brookline Oral Surgery",
+            "specialty": "oral_surgery",
+            "status": "prospect",
+            "zip": "60421"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0031",
+            "last_visit_date": "2026-04-07",
+            "name": "Heritage Periodontics",
+            "specialty": "periodontic",
+            "status": "prospect",
+            "zip": "60421"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0033",
+            "last_visit_date": "2026-04-28",
+            "name": "Pinecrest Oral Surgery Associates",
+            "specialty": "oral_surgery",
+            "status": "prospect",
+            "zip": "60422"
+          },
+          {
+            "city": "Cedar Falls",
+            "id": "OFF-0034",
+            "last_visit_date": "2026-01-16",
+            "name": "Heritage Periodontal Associates",
+            "specialty": "periodontic",
+            "status": "prospect",
+            "zip": "50613"
+          }
+        ],
+        "total_matches": 92,
+        "truncated": true
+      },
+      "turn": 8
+    },
+    {
+      "tool_input": {
+        "city": null,
+        "follow_up_due_within_days": null,
+        "has_open_quote": null,
+        "name_contains": "j",
+        "no_visit_in_days": 120,
+        "specialty": null,
+        "status": null,
+        "zip": null
+      },
+      "tool_name": "search_offices",
+      "tool_result": {
+        "offices": [],
+        "total_matches": 0,
+        "truncated": false
+      },
+      "turn": 8
+    },
+    {
+      "tool_input": {
+        "city": null,
+        "follow_up_due_within_days": null,
+        "has_open_quote": null,
+        "name_contains": "k",
+        "no_visit_in_days": 120,
+        "specialty": null,
+        "status": null,
+        "zip": null
+      },
+      "tool_name": "search_offices",
+      "tool_result": {
+        "offices": [
+          {
+            "city": "Fairview",
+            "id": "OFF-0004",
+            "last_visit_date": null,
+            "name": "Riverside Kids Dental",
+            "specialty": "general",
+            "status": "customer",
+            "zip": "97702"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0021",
+            "last_visit_date": null,
+            "name": "Lakeview Dental",
+            "specialty": "general",
+            "status": "lost",
+            "zip": "60421"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0029",
+            "last_visit_date": null,
+            "name": "Copper Creek Dental Care",
+            "specialty": "general",
+            "status": "customer",
+            "zip": "30301"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0030",
+            "last_visit_date": null,
+            "name": "Brookline Oral Surgery",
+            "specialty": "oral_surgery",
+            "status": "prospect",
+            "zip": "60421"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0041",
+            "last_visit_date": "2025-09-29",
+            "name": "Copper Creek Dental",
+            "specialty": "general",
+            "status": "lost",
+            "zip": "78130"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0047",
+            "last_visit_date": null,
+            "name": "Lakeview Dental Care",
+            "specialty": "general",
+            "status": "prospect",
+            "zip": "97701"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0055",
+            "last_visit_date": null,
+            "name": "Copper Creek Periodontal Associates",
+            "specialty": "periodontic",
+            "status": "lost",
+            "zip": "78130"
+          },
+          {
+            "city": "Cedar Falls",
+            "id": "OFF-0057",
+            "last_visit_date": null,
+            "name": "Ashford Kids Dental",
+            "specialty": "pediatric",
+            "status": "customer",
+            "zip": "50613"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0064",
+            "last_visit_date": null,
+            "name": "Copper Creek Oral Surgery Associates",
+            "specialty": "oral_surgery",
+            "status": "prospect",
+            "zip": "78130"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0078",
+            "last_visit_date": "2025-10-31",
+            "name": "Silverleaf Kids Dental",
+            "specialty": "pediatric",
+            "status": "prospect",
+            "zip": "60422"
+          },
+          {
+            "city": "Cedar Falls",
+            "id": "OFF-0108",
+            "last_visit_date": null,
+            "name": "Copper Creek Kids Dental",
+            "specialty": "pediatric",
+            "status": "prospect",
+            "zip": "50614"
+          },
+          {
+            "city": "Cedar Falls",
+            "id": "OFF-0109",
+            "last_visit_date": "2025-08-29",
+            "name": "Copper Creek Family Dental",
+            "specialty": "general",
+            "status": "prospect",
+            "zip": "50613"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0112",
+            "last_visit_date": null,
+            "name": "Northgate Kids Dental",
+            "specialty": "pediatric",
+            "status": "prospect",
+            "zip": "60421"
+          }
+        ],
+        "total_matches": 13,
+        "truncated": false
+      },
+      "turn": 8
+    },
+    {
+      "tool_input": {
+        "city": null,
+        "follow_up_due_within_days": null,
+        "has_open_quote": null,
+        "name_contains": "l",
+        "no_visit_in_days": 120,
+        "specialty": null,
+        "status": null,
+        "zip": null
+      },
+      "tool_name": "search_offices",
+      "tool_result": {
+        "offices": [
+          {
+            "city": "Rockport",
+            "id": "OFF-0001",
+            "last_visit_date": null,
+            "name": "Harbor Dental",
+            "specialty": "general",
+            "status": "prospect",
+            "zip": "78130"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0002",
+            "last_visit_date": null,
+            "name": "Harbor Family Dental",
+            "specialty": "general",
+            "status": "lost",
+            "zip": "60421"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0004",
+            "last_visit_date": null,
+            "name": "Riverside Kids Dental",
+            "specialty": "general",
+            "status": "customer",
+            "zip": "97702"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0007",
+            "last_visit_date": null,
+            "name": "Cedar Dental Care",
+            "specialty": "general",
+            "status": "customer",
+            "zip": "60421"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0008",
+            "last_visit_date": null,
+            "name": "Cedar Family Dental",
+            "specialty": "general",
+            "status": "prospect",
+            "zip": "97702"
+          },
+          {
+            "city": "Cedar Falls",
+            "id": "OFF-0009",
+            "last_visit_date": null,
+            "name": "Crescent Gum & Periodontal Care",
+            "specialty": "periodontic",
+            "status": "prospect",
+            "zip": "50613"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0012",
+            "last_visit_date": null,
+            "name": "Maple Orthodontics",
+            "specialty": "orthodontic",
+            "status": "customer",
+            "zip": "78131"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0014",
+            "last_visit_date": null,
+            "name": "Sunrise Pediatric Dental Care",
+            "specialty": "pediatric",
+            "status": "customer",
+            "zip": "60421"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0016",
+            "last_visit_date": "2026-04-10",
+            "name": "Hilltop Dental",
+            "specialty": "general",
+            "status": "customer",
+            "zip": "78130"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0018",
+            "last_visit_date": "2026-02-27",
+            "name": "Hilltop Braces & Orthodontics",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "30302"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0021",
+            "last_visit_date": null,
+            "name": "Lakeview Dental",
+            "specialty": "general",
+            "status": "lost",
+            "zip": "60421"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0025",
+            "last_visit_date": null,
+            "name": "Heritage Oral Surgery",
+            "specialty": "oral_surgery",
+            "status": "customer",
+            "zip": "78131"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0028",
+            "last_visit_date": null,
+            "name": "Ashford Dental",
+            "specialty": "general",
+            "status": "prospect",
+            "zip": "97702"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0029",
+            "last_visit_date": null,
+            "name": "Copper Creek Dental Care",
+            "specialty": "general",
+            "status": "customer",
+            "zip": "30301"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0030",
+            "last_visit_date": null,
+            "name": "Brookline Oral Surgery",
+            "specialty": "oral_surgery",
+            "status": "prospect",
+            "zip": "60421"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0033",
+            "last_visit_date": "2026-04-28",
+            "name": "Pinecrest Oral Surgery Associates",
+            "specialty": "oral_surgery",
+            "status": "prospect",
+            "zip": "60422"
+          },
+          {
+            "city": "Cedar Falls",
+            "id": "OFF-0034",
+            "last_visit_date": "2026-01-16",
+            "name": "Heritage Periodontal Associates",
+            "specialty": "periodontic",
+            "status": "prospect",
+            "zip": "50613"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0037",
+            "last_visit_date": null,
+            "name": "Stonebridge Pediatric Dental Care",
+            "specialty": "pediatric",
+            "status": "customer",
+            "zip": "30303"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0038",
+            "last_visit_date": null,
+            "name": "Northgate Pediatric Dental Care",
+            "specialty": "pediatric",
+            "status": "prospect",
+            "zip": "30303"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0039",
+            "last_visit_date": null,
+            "name": "Willow Pediatric Dentistry",
+            "specialty": "pediatric",
+            "status": "prospect",
+            "zip": "78130"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0040",
+            "last_visit_date": null,
+            "name": "Garden Oral Surgery Associates",
+            "specialty": "oral_surgery",
+            "status": "prospect",
+            "zip": "97701"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0041",
+            "last_visit_date": "2025-09-29",
+            "name": "Copper Creek Dental",
+            "specialty": "general",
+            "status": "lost",
+            "zip": "78130"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0042",
+            "last_visit_date": null,
+            "name": "Maple Gum & Periodontal Care",
+            "specialty": "periodontic",
+            "status": "prospect",
+            "zip": "30303"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0043",
+            "last_visit_date": "2025-10-26",
+            "name": "Maple Oral Surgery",
+            "specialty": "oral_surgery",
+            "status": "customer",
+            "zip": "97702"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0045",
+            "last_visit_date": "2025-11-20",
+            "name": "Maple Oral & Maxillofacial Surgery",
+            "specialty": "oral_surgery",
+            "status": "customer",
+            "zip": "60422"
+          }
+        ],
+        "total_matches": 75,
+        "truncated": true
+      },
+      "turn": 8
+    },
+    {
+      "tool_input": {
+        "city": null,
+        "follow_up_due_within_days": null,
+        "has_open_quote": null,
+        "name_contains": "m",
+        "no_visit_in_days": 120,
+        "specialty": null,
+        "status": null,
+        "zip": null
+      },
+      "tool_name": "search_offices",
+      "tool_result": {
+        "offices": [
+          {
+            "city": "Millbrook",
+            "id": "OFF-0002",
+            "last_visit_date": null,
+            "name": "Harbor Family Dental",
+            "specialty": "general",
+            "status": "lost",
+            "zip": "60421"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0005",
+            "last_visit_date": null,
+            "name": "Summit Orthodontics",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "30302"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0006",
+            "last_visit_date": null,
+            "name": "Summit Orthodontic Center",
+            "specialty": "orthodontic",
+            "status": "customer",
+            "zip": "78130"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0008",
+            "last_visit_date": null,
+            "name": "Cedar Family Dental",
+            "specialty": "general",
+            "status": "prospect",
+            "zip": "97702"
+          },
+          {
+            "city": "Cedar Falls",
+            "id": "OFF-0009",
+            "last_visit_date": null,
+            "name": "Crescent Gum & Periodontal Care",
+            "specialty": "periodontic",
+            "status": "prospect",
+            "zip": "50613"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0012",
+            "last_visit_date": null,
+            "name": "Maple Orthodontics",
+            "specialty": "orthodontic",
+            "status": "customer",
+            "zip": "78131"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0019",
+            "last_visit_date": null,
+            "name": "Summit Pediatric Dentistry",
+            "specialty": "pediatric",
+            "status": "customer",
+            "zip": "97702"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0022",
+            "last_visit_date": null,
+            "name": "Meadow Braces & Orthodontics",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "97702"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0027",
+            "last_visit_date": null,
+            "name": "Meadow Orthodontics",
+            "specialty": "orthodontic",
+            "status": "lost",
+            "zip": "78130"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0042",
+            "last_visit_date": null,
+            "name": "Maple Gum & Periodontal Care",
+            "specialty": "periodontic",
+            "status": "prospect",
+            "zip": "30303"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0043",
+            "last_visit_date": "2025-10-26",
+            "name": "Maple Oral Surgery",
+            "specialty": "oral_surgery",
+            "status": "customer",
+            "zip": "97702"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0045",
+            "last_visit_date": "2025-11-20",
+            "name": "Maple Oral & Maxillofacial Surgery",
+            "specialty": "oral_surgery",
+            "status": "customer",
+            "zip": "60422"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0049",
+            "last_visit_date": null,
+            "name": "Meadow Oral & Maxillofacial Surgery",
+            "specialty": "oral_surgery",
+            "status": "prospect",
+            "zip": "97701"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0053",
+            "last_visit_date": "2026-04-03",
+            "name": "Sunrise Gum & Periodontal Care",
+            "specialty": "periodontic",
+            "status": "prospect",
+            "zip": "30302"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0054",
+            "last_visit_date": "2025-10-08",
+            "name": "Fairhaven Oral & Maxillofacial Surgery",
+            "specialty": "oral_surgery",
+            "status": "lost",
+            "zip": "97702"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0056",
+            "last_visit_date": null,
+            "name": "Union Family Dental",
+            "specialty": "general",
+            "status": "prospect",
+            "zip": "78131"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0065",
+            "last_visit_date": "2026-04-26",
+            "name": "Crescent Oral & Maxillofacial Surgery",
+            "specialty": "oral_surgery",
+            "status": "customer",
+            "zip": "97702"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0071",
+            "last_visit_date": "2025-12-21",
+            "name": "Fairhaven Gum & Periodontal Care",
+            "specialty": "periodontic",
+            "status": "customer",
+            "zip": "97702"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0073",
+            "last_visit_date": "2025-12-07",
+            "name": "Garden Family Dental",
+            "specialty": "general",
+            "status": "customer",
+            "zip": "97702"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0085",
+            "last_visit_date": "2026-01-26",
+            "name": "Meadow Oral Surgery Associates",
+            "specialty": "oral_surgery",
+            "status": "prospect",
+            "zip": "78130"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0088",
+            "last_visit_date": "2026-02-26",
+            "name": "Summit Gum & Periodontal Care",
+            "specialty": "periodontic",
+            "status": "prospect",
+            "zip": "78130"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0089",
+            "last_visit_date": null,
+            "name": "Summit Family Dental",
+            "specialty": "general",
+            "status": "customer",
+            "zip": "30302"
+          },
+          {
+            "city": "Cedar Falls",
+            "id": "OFF-0097",
+            "last_visit_date": null,
+            "name": "Foothill Family Dental",
+            "specialty": "general",
+            "status": "prospect",
+            "zip": "50614"
+          },
+          {
+            "city": "Cedar Falls",
+            "id": "OFF-0099",
+            "last_visit_date": null,
+            "name": "Ashford Family Dental",
+            "specialty": "general",
+            "status": "prospect",
+            "zip": "50614"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0106",
+            "last_visit_date": "2025-12-09",
+            "name": "Silverleaf Oral & Maxillofacial Surgery",
+            "specialty": "oral_surgery",
+            "status": "customer",
+            "zip": "97701"
+          }
+        ],
+        "total_matches": 29,
+        "truncated": true
+      },
+      "turn": 8
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "config_name": "haiku-v2",
+  "error": "model stopped (end_turn) without calling final_answer",
+  "final_answer": null,
+  "hit_max_turns": false,
+  "model": "claude-haiku-4-5",
+  "requests": [
+    {
+      "cost_usd": 0.003167,
+      "input_tokens": 2027,
+      "latency_seconds": 1.9219999999986612,
+      "output_tokens": 228,
+      "turn": 1
+    },
+    {
+      "cost_usd": 0.004273,
+      "input_tokens": 2918,
+      "latency_seconds": 1.8440000000009604,
+      "output_tokens": 271,
+      "turn": 2
+    }
+  ],
+  "task_id": "T052",
+  "tool_calls": [
+    {
+      "tool_input": {
+        "city": null,
+        "follow_up_due_within_days": null,
+        "has_open_quote": null,
+        "name_contains": "",
+        "no_visit_in_days": null,
+        "specialty": "orthodontic",
+        "status": "prospect",
+        "zip": null
+      },
+      "tool_name": "search_offices",
+      "tool_result": {
+        "offices": [
+          {
+            "city": "Westgate",
+            "id": "OFF-0005",
+            "last_visit_date": null,
+            "name": "Summit Orthodontics",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "30302"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0018",
+            "last_visit_date": "2026-02-27",
+            "name": "Hilltop Braces & Orthodontics",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "30302"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0020",
+            "last_visit_date": null,
+            "name": "Riverside Orthodontics",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "30301"
+          },
+          {
+            "city": "Fairview",
+            "id": "OFF-0022",
+            "last_visit_date": null,
+            "name": "Meadow Braces & Orthodontics",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "97702"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0026",
+            "last_visit_date": "2025-09-23",
+            "name": "Stonebridge Orthodontic Center",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "30303"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0051",
+            "last_visit_date": "2026-08-13",
+            "name": "Union Braces & Orthodontics",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "78130"
+          },
+          {
+            "city": "Rockport",
+            "id": "OFF-0067",
+            "last_visit_date": null,
+            "name": "Sunrise Orthodontics",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "78131"
+          },
+          {
+            "city": "Westgate",
+            "id": "OFF-0077",
+            "last_visit_date": "2025-11-20",
+            "name": "Ashford Orthodontics",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "30303"
+          },
+          {
+            "city": "Millbrook",
+            "id": "OFF-0079",
+            "last_visit_date": null,
+            "name": "Pinecrest Orthodontics",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "60422"
+          },
+          {
+            "city": "Cedar Falls",
+            "id": "OFF-0119",
+            "last_visit_date": "2026-08-23",
+            "name": "Bayside Orthodontics",
+            "specialty": "orthodontic",
+            "status": "prospect",
+            "zip": "50613"
+          }
+        ],
+        "total_matches": 10,
+        "truncated": false
+      },
+      "turn": 1
+    }
+  ]
+}
