@@ -1,4 +1,4 @@
-"""Configs under test: three prompts on Sonnet, and the v2 prompt on Haiku.
+"""Configs under test: three prompts on Sonnet, v2 with strict schemas off, and v2 on Haiku.
 
 Prices are per the claude-api skill, current as of this repo's creation
 (2026-09). They are used only to estimate cost from recorded token usage,
@@ -69,6 +69,15 @@ _V3_SYSTEM = (
 SONNET_V1 = Config(name="sonnet-v1", model="claude-sonnet-5", system_prompt=_V1_SYSTEM)
 SONNET_V2 = Config(name="sonnet-v2", model="claude-sonnet-5", system_prompt=_V2_SYSTEM)
 SONNET_V3 = Config(name="sonnet-v3", model="claude-sonnet-5", system_prompt=_V3_SYSTEM)
+# The same model and prompt as sonnet-v2 with strict tool schemas off. In strict mode
+# Sonnet sometimes filled an optional filter with a fragment of tool-call markup;
+# this config isolates whether strict decoding or the model is the cause.
+SONNET_V2_LOOSE = Config(
+    name="sonnet-v2-loose",
+    model="claude-sonnet-5",
+    system_prompt=_V2_SYSTEM,
+    strict_tools=False,
+)
 HAIKU_V2 = Config(
     name="haiku-v2", model="claude-haiku-4-5", system_prompt=_V2_SYSTEM, strict_tools=False
 )
@@ -77,6 +86,7 @@ CONFIGS: dict[str, Config] = {
     "sonnet-v1": SONNET_V1,
     "sonnet-v2": SONNET_V2,
     "sonnet-v3": SONNET_V3,
+    "sonnet-v2-loose": SONNET_V2_LOOSE,
     "haiku-v2": HAIKU_V2,
 }
 

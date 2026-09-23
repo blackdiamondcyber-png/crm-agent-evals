@@ -33,7 +33,7 @@ jobs:
 
       - name: grade --check (every config; no API key needed)
         run: |
-          for config in sonnet-v1 sonnet-v2 sonnet-v3 haiku-v2; do
+          for config in sonnet-v1 sonnet-v2 sonnet-v3 sonnet-v2-loose haiku-v2; do
             echo "== $config =="
             uv run crm-evals grade --config "$config" --check
           done

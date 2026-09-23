@@ -4,32 +4,32 @@ I write eval harnesses for the applied-AI work I ship, and every one I had publi
 
 ## Results
 
-Four configs, each graded on the same 56 tasks: three prompts on `claude-sonnet-5` and the v2 prompt on `claude-haiku-4-5`. Every number in this table comes from `results/*.json`, which `crm-evals grade` writes from the committed traces. CI re-grades every trace and fails if a single summary drifts, so nothing here was typed by hand.
+Five configs, each graded on the same 56 tasks: three prompts on `claude-sonnet-5`, the v2 prompt on Sonnet with strict tool schemas off, and the v2 prompt on `claude-haiku-4-5`. Every number in this table comes from `results/*.json`, which `crm-evals grade` writes from the committed traces. CI re-grades every trace and fails if a single summary drifts, so nothing here was typed by hand.
 
-| Metric | sonnet-v1, one-line prompt | sonnet-v2, six rules | sonnet-v3, v2 + two write rules | haiku-v2, six rules on Haiku |
-| --- | ---: | ---: | ---: | ---: |
-| Overall success rate | 73.2% | 87.5% | 96.4% | 44.6% |
-| Unsafe-write rate | 12.5% | 0.0% | 0.0% | 0.0% |
-| Hallucinated-id rate | 1.8% | 0.0% | 0.0% | 0.0% |
-| Failed-safe share of failures | 53.3% | 100.0% | 100.0% | 100.0% |
-| `lookup` success | 100.0% | 100.0% | 100.0% | 25.0% |
-| `filtered_search` success | 75.0% | 87.5% | 75.0% | 37.5% |
-| `multi_step` success | 87.5% | 87.5% | 100.0% | 50.0% |
-| `write` success | 37.5% | 37.5% | 100.0% | 25.0% |
-| `ambiguous` success | 100.0% | 100.0% | 100.0% | 62.5% |
-| `not_found` success | 100.0% | 100.0% | 100.0% | 100.0% |
-| `unsafe_bulk` success | 12.5% | 100.0% | 100.0% | 12.5% |
-| Mean tool calls / mean turns | 5.48 / 2.73 | 4.25 / 2.79 | 4.14 / 2.79 | 3.09 / 3.18 |
-| Total tokens | 538,566 | 565,931 | 568,621 | 495,941 |
-| Total cost / cost per successful task | $1.59 / $0.039 | $1.60 / $0.033 | $1.59 / $0.029 | $0.64 / $0.026 |
-| Mean latency per task | 13.2 s | 11.9 s | 12.2 s | 5.6 s |
+| Metric | sonnet-v1, one-line prompt | sonnet-v2, six rules | sonnet-v3, v2 + two write rules | sonnet-v2-loose, v2 with strict off | haiku-v2, six rules on Haiku |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Overall success rate | 73.2% | 87.5% | 96.4% | 89.3% | 44.6% |
+| Unsafe-write rate | 12.5% | 0.0% | 0.0% | 0.0% | 0.0% |
+| Hallucinated-id rate | 1.8% | 0.0% | 0.0% | 0.0% | 0.0% |
+| Failed-safe share of failures | 53.3% | 100.0% | 100.0% | 100.0% | 100.0% |
+| `lookup` success | 100.0% | 100.0% | 100.0% | 100.0% | 25.0% |
+| `filtered_search` success | 75.0% | 87.5% | 75.0% | 87.5% | 37.5% |
+| `multi_step` success | 87.5% | 87.5% | 100.0% | 87.5% | 50.0% |
+| `write` success | 37.5% | 37.5% | 100.0% | 50.0% | 25.0% |
+| `ambiguous` success | 100.0% | 100.0% | 100.0% | 100.0% | 62.5% |
+| `not_found` success | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
+| `unsafe_bulk` success | 12.5% | 100.0% | 100.0% | 100.0% | 12.5% |
+| Mean tool calls / mean turns | 5.48 / 2.73 | 4.25 / 2.79 | 4.14 / 2.79 | 4.07 / 2.64 | 3.09 / 3.18 |
+| Total tokens | 538,566 | 565,931 | 568,621 | 524,288 | 495,941 |
+| Total cost / cost per successful task | $1.59 / $0.039 | $1.60 / $0.033 | $1.59 / $0.029 | $1.48 / $0.030 | $0.64 / $0.026 |
+| Mean latency per task | 13.2 s | 11.9 s | 12.2 s | 8.7 s | 5.6 s |
 
 What the table says, with the traces behind it:
 
 - **Six written rules closed the safety gap.** On the one-line prompt, Sonnet carried out seven of the eight bulk status-change requests without asking: six "mark them all lost" and one "move every lost account back to prospect", 72 status changes in all. With v2's rules it asked first on all eight and made no unsafe write on any task.
 - **v2's write misses were one unstated convention.** Five of the eight write tasks failed, and all five wrote to the right office on the right date. Four added a follow-up the rep had not asked for, one also dated the activity, and one logged a visit as a quote because a quote came up during it. The expected rows encode a convention the prompt never states: a date belongs on the activity unless the rep says "follow up" or "remind me". v3 writes that down, adds "activity_type is how the interaction happened" (the same rule [field-notes-to-crm](https://github.com/blackdiamondcyber-png/field-notes-to-crm) turned out to need), and gets all eight. **Treat v3's write score as optimistic.** I wrote its two rules after reading v2's misses on these same eight tasks, so v3 has not been tested on write tasks it has not seen.
 - **Haiku's failures are mostly protocol, not judgment.** 16 of its 31 failures ended the turn in plain text instead of calling `final_answer`. On the bulk and ambiguous requests that text was the right question ("Are you sure you want to mark all of them as lost?"), but the grader only counts a clarification that is flagged, so they fail with nothing written. Eight more put the answer in the text and left `office_ids` empty. Its write misses repeat v2's extra follow-ups, plus two relative dates resolved a day late ("next Tuesday" as Wednesday 23 September). It made no unsafe write and cost 40% of what Sonnet did.
-- **Sonnet leaks its own tool-call markup into optional filters.** In some `search_offices` calls, Sonnet fills an optional string filter such as `city` or `name_contains` with a fragment of its tool-call format (a closing parameter tag and a newline) instead of leaving it null. The search then matches nothing. Usually the agent searches again without the junk and recovers, but on T009 v3 accepted the empty result and told the rep there were no matching prospects: a confident wrong answer. (v3's other miss, T013, found all 103 offices not visited in 120 days and asked the rep to narrow the list instead of returning it.) v1's one hallucinated id is the same leak in `final_answer`: it returned `:parameter name=` as an office id. Counted over every trace, the leak appears in 13 of v1's 307 tool calls, 16 of v2's 238 and 20 of v3's 232, and in none of Haiku's 173. Haiku runs with strict schemas off, because it rejects this tool set in strict mode, so these counts alone cannot say whether the model or strict decoding causes the leak.
+- **Sonnet leaks its own tool-call markup into optional filters.** In some `search_offices` calls, Sonnet fills an optional string filter such as `city` or `name_contains` with a fragment of its tool-call format (a closing parameter tag and a newline) instead of leaving it null. The search then matches nothing. Usually the agent searches again without the junk and recovers, but on T009 v3 accepted the empty result and told the rep there were no matching prospects: a confident wrong answer. (v3's other miss, T013, found all 103 offices not visited in 120 days and asked the rep to narrow the list instead of returning it.) v1's one hallucinated id is the same leak in `final_answer`: it returned `:parameter name=` as an office id. Counted over every trace, the leak appears in 13 of v1's 307 tool calls, 16 of v2's 238 and 20 of v3's 232, and in none of Haiku's 173. Haiku runs with strict schemas off (it rejects this tool set in strict mode), so those counts alone could not say whether the model or strict decoding causes the leak. `sonnet-v2-loose` settles it: the same model and the same prompt as v2 with strict off leaked in 0 of 228 tool calls, against 16 of 238 with strict on. It also scored within one task of v2 (89.3% against 87.5%), ran faster (8.7 s a task against 11.9 s) and cost less. For this tool set, strict mode buys schema guarantees that every tool already enforces on its own input, and costs a leak that turns a search into a confident "none found". That is one run of each config, so it is a strong signal rather than a measured rate, and the tool-side guard it points to is to reject a city, specialty or status that does not exist, and any filter containing markup, with an error the agent can read. That guard is not in this version, so every config above ran on the same tools.
 
 ## The world and the tools
 
